@@ -182,6 +182,13 @@ const projects: ProjectItem[] = [
     tags: ["Automotive", "3D"],
   },
   {
+    href: "https://osoulicustoms-website.vercel.app/",
+    title: "Osouli Customs",
+    description: "Landing page for a customs and shipping services business",
+    category: "web",
+    tags: ["Landing", "Customs"],
+  },
+  {
     href: "https://realestatevelora.vercel.app/",
     title: "RealEstate Velora",
     description: "Buy, sell, and rent property marketplace",
