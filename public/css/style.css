@@ -1253,6 +1253,14 @@ header .intro-text {
 	color: #608dfd;
 	border: 1px solid #dfe7ff;
 	font-size: 15px;
+	line-height: 1;
+}
+
+.oss-feature-icon .fa {
+	display: block;
+	line-height: 1;
+	width: 1em;
+	text-align: center;
 }
 
 .oss-features strong {
@@ -1263,7 +1271,7 @@ header .intro-text {
 	color: #24304f;
 }
 
-.oss-features span {
+.oss-features li > div > span {
 	display: block;
 	font-size: 13px;
 	line-height: 1.55;
