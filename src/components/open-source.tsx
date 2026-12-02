@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 
 interface OssFeature {
   title: string;
@@ -6,17 +6,28 @@ interface OssFeature {
   icon: string;
 }
 
+type OssStack = "angular" | "react-native" | "react";
+type OssFilter = "all" | OssStack;
+
 interface OssPackage {
   name: string;
   version: string;
   icon: string;
   lead: string;
   badges: string[];
+  stacks: OssStack[];
   features: OssFeature[];
   installCmd: string;
   npmUrl: string;
   githubUrl: string;
 }
+
+const FILTERS: { key: OssFilter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "angular", label: "Angular" },
+  { key: "react-native", label: "React Native / Expo" },
+  { key: "react", label: "React" },
+];
 
 const PACKAGES: OssPackage[] = [
   {
@@ -26,6 +37,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-native-dependency developer tools for React Native & Expo. Stream network traffic, inspect element trees & layout bounds, view logs and errors, edit storage, monitor FPS, track state stores, and run custom commands from a local dark-mode browser dashboard.",
     badges: ["React Native", "Expo", "Zero native deps", "TypeScript"],
+    stacks: ["react-native"],
     features: [
       {
         title: "Network Inspector",
@@ -59,6 +71,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Simple yet full-powered Three.js for React Native, Expo, and React.js. One unified API for 3D scenes and GLTF/GLB models — studio lighting presets, touch & mouse orbit controls, raycast picking, React hooks, and automatic GPU disposal.",
     badges: ["Three.js", "React Native", "Expo", "React.js", "TypeScript"],
+    stacks: ["react-native", "react"],
     features: [
       {
         title: "Cross-Platform Canvas",
@@ -92,6 +105,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js. Catch insecure token storage, permissive WebViews, manifest vulnerabilities, exposed public env secrets, cleartext HTTP, and XSS sinks — with a 0–100 Security Score, --fix remediation, and SARIF output for CI.",
     badges: ["React Native", "Expo", "Next.js", "Security", "CLI"],
+    stacks: ["react-native", "react"],
     features: [
       {
         title: "Mobile-first Rules",
@@ -125,6 +139,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-boilerplate, strictly typed Zod schema bridge for Angular Reactive Forms & Signals. Generate typed FormGroup/FormArray trees from Zod schemas, map .refine() cross-field errors onto child controls, track state with Signals, and persist drafts safely in SSR / Zoneless apps.",
     badges: ["Angular", "Zod", "Signals", "Reactive Forms", "SSR"],
+    stacks: ["angular"],
     features: [
       {
         title: "Schema → FormGroup",
@@ -158,6 +173,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+. Detects NgZone dependencies, missing OnPush, SSR browser leaks, unclosed subscriptions, and template anti-patterns — with a 0–100 Readiness Score, --fix migrations, and SARIF output for CI.",
     badges: ["Angular", "Zoneless", "SSR", "Hydration", "CLI"],
+    stacks: ["angular"],
     features: [
       {
         title: "Zoneless Rules",
@@ -202,7 +218,7 @@ const PackageCard = ({
   <article
     className="oss-card"
     data-aos="fade-up"
-    data-aos-delay={100 + index * 80}
+    data-aos-delay={Math.min(100 + index * 80, 320)}
   >
     <div className="oss-card-top">
       <div className="oss-brand">
@@ -285,6 +301,16 @@ const PackageCard = ({
 );
 
 export const OpenSource = (): JSX.Element => {
+  const [filter, setFilter] = useState<OssFilter>("all");
+
+  const visiblePackages = useMemo(
+    () =>
+      filter === "all"
+        ? PACKAGES
+        : PACKAGES.filter((pkg) => pkg.stacks.includes(filter)),
+    [filter]
+  );
+
   return (
     <div id="open-source">
       <div className="container">
@@ -296,8 +322,29 @@ export const OpenSource = (): JSX.Element => {
           </p>
         </div>
 
+        <div
+          className="oss-filters"
+          role="tablist"
+          aria-label="Filter open source packages"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          {FILTERS.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              role="tab"
+              aria-selected={filter === item.key}
+              className={`oss-filter${filter === item.key ? " is-active" : ""}`}
+              onClick={() => setFilter(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
         <div className="oss-list">
-          {PACKAGES.map((pkg, index) => (
+          {visiblePackages.map((pkg, index) => (
             <PackageCard key={pkg.name} pkg={pkg} index={index} />
           ))}
         </div>

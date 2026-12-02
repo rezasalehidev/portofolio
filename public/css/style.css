@@ -1132,6 +1132,45 @@ header .intro-text {
 	font-weight: 500;
 }
 
+.oss-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin: 0 auto 28px;
+	max-width: 920px;
+}
+
+.oss-filter {
+	appearance: none;
+	border: 1px solid #d9e2f2;
+	background: #fff;
+	color: #445;
+	font-family: "Raleway", sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	padding: 10px 16px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.oss-filter:hover,
+.oss-filter:focus {
+	border-color: #608dfd;
+	color: #608dfd;
+	outline: none;
+}
+
+.oss-filter.is-active {
+	background: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	border-color: transparent;
+	color: #fff;
+	box-shadow: 0 8px 18px rgba(99, 114, 255, 0.25);
+}
+
 .oss-list {
 	max-width: 920px;
 	margin: 0 auto;
@@ -1374,6 +1413,16 @@ header .intro-text {
 }
 
 @media (max-width: 767px) {
+	.oss-filters {
+		gap: 8px;
+		margin-bottom: 20px;
+	}
+
+	.oss-filter {
+		padding: 9px 14px;
+		font-size: 12px;
+	}
+
 	.oss-card {
 		padding: 22px 16px;
 		border-radius: 18px;
