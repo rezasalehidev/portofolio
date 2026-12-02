@@ -3,6 +3,14 @@ import type { ProjectCategory, ProjectItem } from "../types/portfolio";
 
 const projects: ProjectItem[] = [
   {
+    href: "https://www.npmjs.com/package/react-native-devpulse",
+    title: "react-native-devpulse",
+    description:
+      "Zero-native-dependency RN/Expo devtools: network, inspector, storage, logs, state & custom commands",
+    category: "open-source",
+    tags: ["npm", "React Native", "DevTools"],
+  },
+  {
     href: "https://www.tryboxy.com/en/",
     title: "Boxy",
     description: "Shipping and delivery platform",
@@ -201,6 +209,7 @@ type FilterKey = "all" | ProjectCategory;
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "open-source", label: "Open Source" },
   { key: "web", label: "Web" },
   { key: "mobile", label: "Mobile" },
   { key: "dashboard", label: "Dashboards" },
@@ -212,6 +221,7 @@ const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   mobile: "Mobile",
   dashboard: "Dashboard",
   bots: "Telegram Bot",
+  "open-source": "Open Source",
 };
 
 const getPreviewHost = (href: string): string => {
@@ -299,6 +309,31 @@ const ProjectPreview = ({
             <span className="portfolio-preview-bubble portfolio-preview-bubble--user">
               /start
             </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.category === "open-source") {
+    return (
+      <div
+        className="portfolio-preview portfolio-preview--oss"
+        aria-hidden="true"
+      >
+        <div className="portfolio-preview-window">
+          <div className="portfolio-preview-chrome">
+            <span />
+            <span />
+            <span />
+            <em>npmjs.com</em>
+          </div>
+          <div className="portfolio-preview-screen portfolio-preview-screen--oss">
+            <span className="portfolio-preview-icon">
+              <i className="fa fa-cube" />
+            </span>
+            <span className="portfolio-preview-name">{project.title}</span>
+            <span className="portfolio-preview-meta">npm package</span>
           </div>
         </div>
       </div>

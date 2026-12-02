@@ -69,7 +69,12 @@ export interface LandingPageData {
   Team?: TeamMember[];
 }
 
-export type ProjectCategory = "web" | "mobile" | "dashboard" | "bots";
+export type ProjectCategory =
+  | "web"
+  | "mobile"
+  | "dashboard"
+  | "bots"
+  | "open-source";
 
 export interface ProjectItem {
   href: string;

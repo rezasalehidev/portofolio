@@ -6,6 +6,7 @@ import { About } from "./components/about";
 import { Experience } from "./components/experience";
 import { Services } from "./components/services";
 import { Gallery } from "./components/gallery";
+import { OpenSource } from "./components/open-source";
 import { Contact } from "./components/contact";
 import JsonData from "./data/data.json";
 import SmoothScroll from "smooth-scroll";
@@ -53,6 +54,7 @@ const App = (): JSX.Element => {
       <About data={landingPageData.About} />
       <Experience data={landingPageData.Experience} />
       <Services data={landingPageData.Services} />
+      <OpenSource />
       <Gallery />
       <Contact data={landingPageData.Contact} />
     </div>
