@@ -3,14 +3,6 @@ import type { ProjectCategory, ProjectItem } from "../types/portfolio";
 
 const projects: ProjectItem[] = [
   {
-    href: "https://www.npmjs.com/package/react-native-devpulse",
-    title: "react-native-devpulse",
-    description:
-      "Zero-native-dependency RN/Expo devtools: network, inspector, storage, logs, state & custom commands",
-    category: "open-source",
-    tags: ["npm", "React Native", "DevTools"],
-  },
-  {
     href: "https://www.tryboxy.com/en/",
     title: "Boxy",
     description: "Shipping and delivery platform",
@@ -203,17 +195,41 @@ const projects: ProjectItem[] = [
     category: "web",
     tags: ["Real Estate", "Marketplace"],
   },
+  {
+    href: "https://www.npmjs.com/package/react-native-devpulse",
+    title: "react-native-devpulse",
+    description:
+      "Zero-native-dependency RN/Expo devtools: network, inspector, storage, logs, state & custom commands",
+    category: "open-source",
+    tags: ["npm", "React Native", "DevTools"],
+  },
+  {
+    href: "https://www.npmjs.com/package/easy-threejs",
+    title: "easy-threejs",
+    description:
+      "Cross-platform Three.js toolkit for React Native, Expo & React.js — ModelViewer, orbit controls, hooks, auto GPU disposal",
+    category: "open-source",
+    tags: ["npm", "Three.js", "React Native"],
+  },
+  {
+    href: "https://www.npmjs.com/package/rn-security-check",
+    title: "rn-security-check",
+    description:
+      "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js",
+    category: "open-source",
+    tags: ["npm", "Security", "CLI"],
+  },
 ];
 
 type FilterKey = "all" | ProjectCategory;
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All" },
-  { key: "open-source", label: "Open Source" },
   { key: "web", label: "Web" },
   { key: "mobile", label: "Mobile" },
   { key: "dashboard", label: "Dashboards" },
   { key: "bots", label: "Telegram Bots" },
+  { key: "open-source", label: "Open Source" },
 ];
 
 const CATEGORY_LABEL: Record<ProjectCategory, string> = {

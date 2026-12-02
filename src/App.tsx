@@ -54,8 +54,8 @@ const App = (): JSX.Element => {
       <About data={landingPageData.About} />
       <Experience data={landingPageData.Experience} />
       <Services data={landingPageData.Services} />
-      <OpenSource />
       <Gallery />
+      <OpenSource />
       <Contact data={landingPageData.Contact} />
     </div>
   );

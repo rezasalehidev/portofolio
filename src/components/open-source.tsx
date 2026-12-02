@@ -1,31 +1,222 @@
 import React from "react";
 
-const FEATURES = [
+interface OssFeature {
+  title: string;
+  text: string;
+  icon: string;
+}
+
+interface OssPackage {
+  name: string;
+  version: string;
+  icon: string;
+  lead: string;
+  badges: string[];
+  features: OssFeature[];
+  installCmd: string;
+  npmUrl: string;
+  githubUrl: string;
+}
+
+const PACKAGES: OssPackage[] = [
   {
-    title: "Network Inspector",
-    text: "Intercept fetch & XHR, redact secrets, copy cURL, and replay requests from the browser.",
-    icon: "fa-exchange",
+    name: "react-native-devpulse",
+    version: "0.1.0",
+    icon: "fa-heartbeat",
+    lead:
+      "Zero-native-dependency developer tools for React Native & Expo. Stream network traffic, inspect element trees & layout bounds, view logs and errors, edit storage, monitor FPS, track state stores, and run custom commands from a local dark-mode browser dashboard.",
+    badges: ["React Native", "Expo", "Zero native deps", "TypeScript"],
+    features: [
+      {
+        title: "Network Inspector",
+        text: "Intercept fetch & XHR, redact secrets, copy cURL, and replay requests from the browser.",
+        icon: "fa-exchange",
+      },
+      {
+        title: "Element & Layout",
+        text: "Browse the React Fiber tree, touch-to-inspect on device, and live-tweak styles.",
+        icon: "fa-crosshairs",
+      },
+      {
+        title: "Storage & State",
+        text: "Edit AsyncStorage / MMKV keys live and track Zustand or Redux snapshots.",
+        icon: "fa-database",
+      },
+      {
+        title: "Logs, Perf & Commands",
+        text: "Console + global errors, JS FPS, benchmarks, and custom debug commands.",
+        icon: "fa-tachometer",
+      },
+    ],
+    installCmd: "npm install -D react-native-devpulse",
+    npmUrl: "https://www.npmjs.com/package/react-native-devpulse",
+    githubUrl: "https://github.com/rezasalehidev/DevPulseInspector",
   },
   {
-    title: "Element & Layout",
-    text: "Browse the React Fiber tree, touch-to-inspect on device, and live-tweak styles.",
-    icon: "fa-crosshairs",
+    name: "easy-threejs",
+    version: "0.1.0",
+    icon: "fa-cube",
+    lead:
+      "Simple yet full-powered Three.js for React Native, Expo, and React.js. One unified API for 3D scenes and GLTF/GLB models — studio lighting presets, touch & mouse orbit controls, raycast picking, React hooks, and automatic GPU disposal.",
+    badges: ["Three.js", "React Native", "Expo", "React.js", "TypeScript"],
+    features: [
+      {
+        title: "Cross-Platform Canvas",
+        text: "Same API on web and mobile — expo-gl shims on RN, HTML canvas on React.js.",
+        icon: "fa-desktop",
+      },
+      {
+        title: "ModelViewer",
+        text: "Drop-in GLTF/GLB viewer with auto-fit, studio lighting, and orbit controls.",
+        icon: "fa-picture-o",
+      },
+      {
+        title: "Orbit & Picking",
+        text: "Unified touch/mouse orbit, pinch zoom, pan, and onObjectPress raycasting.",
+        icon: "fa-hand-pointer-o",
+      },
+      {
+        title: "Hooks & Disposal",
+        text: "useFrame, useThree, useModel — plus automatic GPU resource cleanup on unmount.",
+        icon: "fa-recycle",
+      },
+    ],
+    installCmd: "npm install easy-threejs three",
+    npmUrl: "https://www.npmjs.com/package/easy-threejs",
+    githubUrl: "https://github.com/rezasalehidev/easy-threejs",
   },
   {
-    title: "Storage & State",
-    text: "Edit AsyncStorage / MMKV keys live and track Zustand or Redux snapshots.",
-    icon: "fa-database",
-  },
-  {
-    title: "Logs, Perf & Commands",
-    text: "Console + global errors, JS FPS, benchmarks, and custom debug commands.",
-    icon: "fa-tachometer",
+    name: "rn-security-check",
+    version: "0.1.0",
+    icon: "fa-shield",
+    lead:
+      "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js. Catch insecure token storage, permissive WebViews, manifest vulnerabilities, exposed public env secrets, cleartext HTTP, and XSS sinks — with a 0–100 Security Score, --fix remediation, and SARIF output for CI.",
+    badges: ["React Native", "Expo", "Next.js", "Security", "CLI"],
+    features: [
+      {
+        title: "Mobile-first Rules",
+        text: "Flags AsyncStorage/MMKV tokens, WebView props, Linking.openURL, AndroidManifest & Info.plist risks.",
+        icon: "fa-mobile",
+      },
+      {
+        title: "React & Next Checks",
+        text: "Detects dangerouslySetInnerHTML, eval, tabnabbing, and EXPO_PUBLIC_ / NEXT_PUBLIC_ / VITE_ secret leaks.",
+        icon: "fa-code",
+      },
+      {
+        title: "Score & Auto-fix",
+        text: "0–100 Security Score with grade A–F, concrete fix snippets, and safe --fix edits.",
+        icon: "fa-magic",
+      },
+      {
+        title: "CI / SARIF Ready",
+        text: "JSON and SARIF v2.1.0 output for GitHub Code Scanning and fail-on severity gates.",
+        icon: "fa-github",
+      },
+    ],
+    installCmd: "npm install -D rn-security-check",
+    npmUrl: "https://www.npmjs.com/package/rn-security-check",
+    githubUrl: "https://github.com/rezasalehidev/rn-security-check",
   },
 ];
 
-const NPM_URL = "https://www.npmjs.com/package/react-native-devpulse";
-const GITHUB_URL = "https://github.com/rezasalehidev/DevPulseInspector";
-const INSTALL_CMD = "npm install -D react-native-devpulse";
+const copyInstall = (command: string): void => {
+  if (navigator.clipboard?.writeText) {
+    void navigator.clipboard.writeText(command);
+  }
+};
+
+const PackageCard = ({
+  pkg,
+  index,
+}: {
+  pkg: OssPackage;
+  index: number;
+}): JSX.Element => (
+  <article
+    className="oss-card"
+    data-aos="fade-up"
+    data-aos-delay={100 + index * 80}
+  >
+    <div className="oss-card-top">
+      <div className="oss-brand">
+        <span className="oss-brand-mark" aria-hidden="true">
+          <i className={`fa ${pkg.icon}`} />
+        </span>
+        <div>
+          <p className="oss-eyebrow">npm package · v{pkg.version}</p>
+          <h3 className="oss-title">{pkg.name}</h3>
+        </div>
+      </div>
+      <div className="oss-badges">
+        {pkg.badges.map((badge) => (
+          <span key={badge} className="oss-badge">
+            {badge}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <p className="oss-lead">{pkg.lead}</p>
+
+    <ul className="oss-features">
+      {pkg.features.map((feature) => (
+        <li key={feature.title}>
+          <span className="oss-feature-icon" aria-hidden="true">
+            <i className={`fa ${feature.icon}`} />
+          </span>
+          <div>
+            <strong>{feature.title}</strong>
+            <span>{feature.text}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div className="oss-install">
+      <code>{pkg.installCmd}</code>
+      <button
+        type="button"
+        className="oss-copy"
+        onClick={() => copyInstall(pkg.installCmd)}
+        title="Copy install command"
+      >
+        <i className="fa fa-clone" aria-hidden="true" />
+        Copy
+      </button>
+    </div>
+
+    <div className="oss-actions">
+      <a
+        className="oss-btn oss-btn--primary"
+        href={pkg.npmUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="fa fa-cube" aria-hidden="true" />
+        View on npm
+      </a>
+      <a
+        className="oss-btn oss-btn--ghost"
+        href={pkg.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="fa fa-github" aria-hidden="true" />
+        GitHub
+      </a>
+      <a
+        className="oss-btn oss-btn--ghost"
+        href={`${pkg.githubUrl}#readme`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Docs
+        <span aria-hidden="true"> →</span>
+      </a>
+    </div>
+  </article>
+);
 
 export const OpenSource = (): JSX.Element => {
   return (
@@ -34,98 +225,16 @@ export const OpenSource = (): JSX.Element => {
         <div className="section-title text-center" data-aos="fade-up">
           <h2>Open Source</h2>
           <p>
-            Packages I publish for the React Native community — free, MIT-licensed,
-            and built for real day-to-day debugging.
+            Packages I publish for the React, React Native, and Three.js
+            communities — free, MIT-licensed, and built for real product work.
           </p>
         </div>
 
-        <article className="oss-card" data-aos="fade-up" data-aos-delay="100">
-          <div className="oss-card-top">
-            <div className="oss-brand">
-              <span className="oss-brand-mark" aria-hidden="true">
-                <i className="fa fa-heartbeat" />
-              </span>
-              <div>
-                <p className="oss-eyebrow">npm package · v0.1.0</p>
-                <h3 className="oss-title">react-native-devpulse</h3>
-              </div>
-            </div>
-            <div className="oss-badges">
-              <span className="oss-badge">React Native</span>
-              <span className="oss-badge">Expo</span>
-              <span className="oss-badge">Zero native deps</span>
-              <span className="oss-badge">TypeScript</span>
-            </div>
-          </div>
-
-          <p className="oss-lead">
-            Zero-native-dependency developer tools for React Native &amp; Expo.
-            Stream network traffic, inspect element trees &amp; layout bounds, view
-            logs and errors, edit storage, monitor FPS, track state stores, and run
-            custom commands from a local dark-mode browser dashboard.
-          </p>
-
-          <ul className="oss-features">
-            {FEATURES.map((feature) => (
-              <li key={feature.title}>
-                <span className="oss-feature-icon" aria-hidden="true">
-                  <i className={`fa ${feature.icon}`} />
-                </span>
-                <div>
-                  <strong>{feature.title}</strong>
-                  <span>{feature.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="oss-install" data-aos="fade-up" data-aos-delay="160">
-            <code>{INSTALL_CMD}</code>
-            <button
-              type="button"
-              className="oss-copy"
-              onClick={() => {
-                if (navigator.clipboard?.writeText) {
-                  void navigator.clipboard.writeText(INSTALL_CMD);
-                }
-              }}
-              title="Copy install command"
-            >
-              <i className="fa fa-clone" aria-hidden="true" />
-              Copy
-            </button>
-          </div>
-
-          <div className="oss-actions">
-            <a
-              className="oss-btn oss-btn--primary"
-              href={NPM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="fa fa-cube" aria-hidden="true" />
-              View on npm
-            </a>
-            <a
-              className="oss-btn oss-btn--ghost"
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="fa fa-github" aria-hidden="true" />
-              GitHub
-            </a>
-            <a
-              className="oss-btn oss-btn--ghost"
-              href={`${GITHUB_URL}#readme`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Docs
-              <span aria-hidden="true"> →</span>
-            </a>
-          </div>
-        </article>
+        <div className="oss-list">
+          {PACKAGES.map((pkg, index) => (
+            <PackageCard key={pkg.name} pkg={pkg} index={index} />
+          ))}
+        </div>
       </div>
     </div>
   );
