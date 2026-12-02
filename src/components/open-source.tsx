@@ -118,6 +118,72 @@ const PACKAGES: OssPackage[] = [
     npmUrl: "https://www.npmjs.com/package/rn-security-check",
     githubUrl: "https://github.com/rezasalehidev/rn-security-check",
   },
+  {
+    name: "ngx-form-zod",
+    version: "0.1.0",
+    icon: "fa-wpforms",
+    lead:
+      "Zero-boilerplate, strictly typed Zod schema bridge for Angular Reactive Forms & Signals. Generate typed FormGroup/FormArray trees from Zod schemas, map .refine() cross-field errors onto child controls, track state with Signals, and persist drafts safely in SSR / Zoneless apps.",
+    badges: ["Angular", "Zod", "Signals", "Reactive Forms", "SSR"],
+    features: [
+      {
+        title: "Schema → FormGroup",
+        text: "One Zod schema becomes a typed FormGroup/FormArray with defaults and validators.",
+        icon: "fa-sitemap",
+      },
+      {
+        title: "Cross-field Errors",
+        text: "Maps .refine() / .superRefine() path issues onto the right child control automatically.",
+        icon: "fa-link",
+      },
+      {
+        title: "Signal Helpers",
+        text: "values(), errors(), isValid(), isSubmitting() with DestroyRef cleanup built in.",
+        icon: "fa-bolt",
+      },
+      {
+        title: "SSR Draft Persist",
+        text: "persistForm() guards browser storage, debounces writes, and excludes sensitive fields.",
+        icon: "fa-floppy-o",
+      },
+    ],
+    installCmd: "npm install ngx-form-zod zod",
+    npmUrl: "https://www.npmjs.com/package/ngx-form-zod",
+    githubUrl: "https://github.com/rezasalehidev/ngx-form-zod",
+  },
+  {
+    name: "ng-zoneless-check",
+    version: "0.1.0",
+    icon: "fa-search",
+    lead:
+      "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+. Detects NgZone dependencies, missing OnPush, SSR browser leaks, unclosed subscriptions, and template anti-patterns — with a 0–100 Readiness Score, --fix migrations, and SARIF output for CI.",
+    badges: ["Angular", "Zoneless", "SSR", "Hydration", "CLI"],
+    features: [
+      {
+        title: "Zoneless Rules",
+        text: "Flags NgZone APIs, missing OnPush, zone.js polyfills, and global error listener gaps.",
+        icon: "fa-ban",
+      },
+      {
+        title: "SSR & Hydration",
+        text: "Catches unguarded window/document/localStorage access and missing withEventReplay().",
+        icon: "fa-server",
+      },
+      {
+        title: "Template Analysis",
+        text: "Pairs .html with component class — Signal-aware, catches method calls and missing track.",
+        icon: "fa-file-code-o",
+      },
+      {
+        title: "Score & Auto-fix",
+        text: "0–100 Readiness Score with grade A–F, safe --fix edits, and SARIF for GitHub scanning.",
+        icon: "fa-magic",
+      },
+    ],
+    installCmd: "npm install -D ng-zoneless-check",
+    npmUrl: "https://www.npmjs.com/package/ng-zoneless-check",
+    githubUrl: "https://github.com/rezasalehidev/ng-zoneless-check",
+  },
 ];
 
 const copyInstall = (command: string): void => {
@@ -225,7 +291,7 @@ export const OpenSource = (): JSX.Element => {
         <div className="section-title text-center" data-aos="fade-up">
           <h2>Open Source</h2>
           <p>
-            Packages I publish for the React, React Native, and Three.js
+            Packages I publish for Angular, React, React Native, and Three.js
             communities — free, MIT-licensed, and built for real product work.
           </p>
         </div>

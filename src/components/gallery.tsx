@@ -219,6 +219,22 @@ const projects: ProjectItem[] = [
     category: "open-source",
     tags: ["npm", "Security", "CLI"],
   },
+  {
+    href: "https://www.npmjs.com/package/ngx-form-zod",
+    title: "ngx-form-zod",
+    description:
+      "Typed Zod bridge for Angular Reactive Forms & Signals — FormGroup generation, cross-field errors, SSR-safe drafts",
+    category: "open-source",
+    tags: ["npm", "Angular", "Zod"],
+  },
+  {
+    href: "https://www.npmjs.com/package/ng-zoneless-check",
+    title: "ng-zoneless-check",
+    description:
+      "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+ with score, --fix, and SARIF",
+    category: "open-source",
+    tags: ["npm", "Angular", "Zoneless"],
+  },
 ];
 
 type FilterKey = "all" | ProjectCategory;
