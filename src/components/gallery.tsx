@@ -235,6 +235,22 @@ const projects: ProjectItem[] = [
     category: "open-source",
     tags: ["npm", "Angular", "Zoneless"],
   },
+  {
+    href: "https://www.npmjs.com/package/node-env-doctor",
+    title: "node-env-doctor",
+    description:
+      "Type-safe env validator + AST .env drift/secret-leak CLI for Node.js, Next.js, and TypeScript",
+    category: "open-source",
+    tags: ["npm", "Node.js", "dotenv"],
+  },
+  {
+    href: "https://www.npmjs.com/package/node-security-check",
+    title: "node-security-check",
+    description:
+      "AST-powered backend security auditor for Node.js, Express, Fastify, Hono, and NestJS",
+    category: "open-source",
+    tags: ["npm", "Node.js", "Security"],
+  },
 ];
 
 type FilterKey = "all" | ProjectCategory;

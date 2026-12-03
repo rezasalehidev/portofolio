@@ -6,7 +6,7 @@ interface OssFeature {
   icon: string;
 }
 
-type OssStack = "angular" | "react-native" | "react";
+type OssStack = "angular" | "react-native" | "react" | "nodejs";
 type OssFilter = "all" | OssStack;
 
 interface OssPackage {
@@ -24,6 +24,7 @@ interface OssPackage {
 
 const FILTERS: { key: OssFilter; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "nodejs", label: "Node.js" },
   { key: "angular", label: "Angular" },
   { key: "react-native", label: "React Native / Expo" },
   { key: "react", label: "React" },
@@ -200,6 +201,74 @@ const PACKAGES: OssPackage[] = [
     npmUrl: "https://www.npmjs.com/package/ng-zoneless-check",
     githubUrl: "https://github.com/rezasalehidev/ng-zoneless-check",
   },
+  {
+    name: "node-env-doctor",
+    version: "0.1.0",
+    icon: "fa-stethoscope",
+    lead:
+      "Type-safe runtime environment validator + AST-powered .env drift, secret leak, and .env.example sync CLI for Node.js, Next.js, Vite, and TypeScript. Validate env on boot with defineEnv, catch undeclared process.env keys, and sync .env.example automatically.",
+    badges: ["Node.js", "TypeScript", "dotenv", "Next.js", "CLI"],
+    stacks: ["nodejs", "react"],
+    features: [
+      {
+        title: "Runtime defineEnv",
+        text: "Schema validation on boot with strict TS inference, freeze, and secret masking.",
+        icon: "fa-lock",
+      },
+      {
+        title: "AST Drift Scan",
+        text: "Finds process.env / import.meta.env usage and compares against .env.example.",
+        icon: "fa-search",
+      },
+      {
+        title: "Sync & Fix",
+        text: "node-env-doctor sync updates .env.example; --fix repairs missing .gitignore rules.",
+        icon: "fa-magic",
+      },
+      {
+        title: "Secret Hygiene",
+        text: "Flags leaked secrets, public-prefix secrets (NEXT_PUBLIC_*), and Env Health Score.",
+        icon: "fa-shield",
+      },
+    ],
+    installCmd: "npm install node-env-doctor",
+    npmUrl: "https://www.npmjs.com/package/node-env-doctor",
+    githubUrl: "https://github.com/rezasalehidev/env-doctor",
+  },
+  {
+    name: "node-security-check",
+    version: "0.1.0",
+    icon: "fa-shield",
+    lead:
+      "AST-powered backend security auditor for Node.js, Express, Fastify, Hono, Koa, and NestJS. Catch SQL injection, SSRF, command injection, path traversal, weak JWT/crypto, insecure CORS, and hardcoded secrets — with a 0–100 Security Score, --fix, and SARIF output.",
+    badges: ["Node.js", "Express", "NestJS", "Security", "CLI"],
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Injection & SSRF",
+        text: "Detects SQL/command injection, eval/vm, SSRF, path traversal, and ReDoS risks.",
+        icon: "fa-bug",
+      },
+      {
+        title: "Auth & Crypto",
+        text: "Flags weak JWT verify, hardcoded secrets, md5/sha1, and TLS rejectUnauthorized:false.",
+        icon: "fa-key",
+      },
+      {
+        title: "HTTP Hardening",
+        text: "Catches permissive CORS + credentials, missing Helmet, and insecure cookies.",
+        icon: "fa-lock",
+      },
+      {
+        title: "CI / SARIF Ready",
+        text: "Score + grade, safe --fix, Dockerfile/gitignore checks, and SARIF for GitHub scanning.",
+        icon: "fa-github",
+      },
+    ],
+    installCmd: "npm install -D node-security-check",
+    npmUrl: "https://www.npmjs.com/package/node-security-check",
+    githubUrl: "https://github.com/rezasalehidev/node-security-check",
+  },
 ];
 
 const copyInstall = (command: string): void => {
@@ -317,8 +386,9 @@ export const OpenSource = (): JSX.Element => {
         <div className="section-title text-center" data-aos="fade-up">
           <h2>Open Source</h2>
           <p>
-            Packages I publish for Angular, React, React Native, and Three.js
-            communities — free, MIT-licensed, and built for real product work.
+            Packages I publish for Node.js, Angular, React, React Native, and
+            Three.js communities — free, MIT-licensed, and built for real product
+            work.
           </p>
         </div>
 
