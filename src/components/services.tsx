@@ -168,6 +168,8 @@ const ICON_MAP: Record<string, string> = {
   NestJS: "assets/icons/nestjs.svg",
   Django: "assets/icons/django.svg",
   Flask: "assets/icons/python.svg",
+  Golang: "assets/icons/golang.svg",
+  Go: "assets/icons/golang.svg",
   Microservices: "assets/icons/microservices.svg",
   Microservice: "assets/icons/microservices.svg",
   RabbitMQ: "assets/icons/rabbitmq.svg",

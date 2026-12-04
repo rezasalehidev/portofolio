@@ -383,6 +383,12 @@
             "category": "backend"
         },
         {
+            "name": "Golang",
+            "text": "60%",
+            "percent": "60",
+            "category": "backend"
+        },
+        {
             "name": "Microservices",
             "text": "90%",
             "percent": "90",
