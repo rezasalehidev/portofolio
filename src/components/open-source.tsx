@@ -6,8 +6,9 @@ interface OssFeature {
   icon: string;
 }
 
-type OssStack = "angular" | "react-native" | "react" | "nodejs";
+type OssStack = "angular" | "react-native" | "react" | "nodejs" | "django";
 type OssFilter = "all" | OssStack;
+type OssRegistry = "npm" | "pypi";
 
 interface OssPackage {
   name: string;
@@ -18,17 +19,24 @@ interface OssPackage {
   stacks: OssStack[];
   features: OssFeature[];
   installCmd: string;
-  npmUrl: string;
+  registry: OssRegistry;
+  packageUrl: string;
   githubUrl: string;
 }
 
 const FILTERS: { key: OssFilter; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "django", label: "Django" },
   { key: "nodejs", label: "Node.js" },
   { key: "angular", label: "Angular" },
   { key: "react-native", label: "React Native / Expo" },
   { key: "react", label: "React" },
 ];
+
+const REGISTRY_LABEL: Record<OssRegistry, string> = {
+  npm: "npm",
+  pypi: "PyPI",
+};
 
 const PACKAGES: OssPackage[] = [
   {
@@ -62,7 +70,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install -D react-native-devpulse",
-    npmUrl: "https://www.npmjs.com/package/react-native-devpulse",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/react-native-devpulse",
     githubUrl: "https://github.com/rezasalehidev/DevPulseInspector",
   },
   {
@@ -96,7 +105,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install easy-threejs three",
-    npmUrl: "https://www.npmjs.com/package/easy-threejs",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/easy-threejs",
     githubUrl: "https://github.com/rezasalehidev/easy-threejs",
   },
   {
@@ -130,7 +140,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install -D rn-security-check",
-    npmUrl: "https://www.npmjs.com/package/rn-security-check",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/rn-security-check",
     githubUrl: "https://github.com/rezasalehidev/rn-security-check",
   },
   {
@@ -164,7 +175,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install ngx-form-zod zod",
-    npmUrl: "https://www.npmjs.com/package/ngx-form-zod",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ngx-form-zod",
     githubUrl: "https://github.com/rezasalehidev/ngx-form-zod",
   },
   {
@@ -198,7 +210,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install -D ng-zoneless-check",
-    npmUrl: "https://www.npmjs.com/package/ng-zoneless-check",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ng-zoneless-check",
     githubUrl: "https://github.com/rezasalehidev/ng-zoneless-check",
   },
   {
@@ -232,7 +245,8 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install node-env-doctor",
-    npmUrl: "https://www.npmjs.com/package/node-env-doctor",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/node-env-doctor",
     githubUrl: "https://github.com/rezasalehidev/env-doctor",
   },
   {
@@ -266,8 +280,79 @@ const PACKAGES: OssPackage[] = [
       },
     ],
     installCmd: "npm install -D node-security-check",
-    npmUrl: "https://www.npmjs.com/package/node-security-check",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/node-security-check",
     githubUrl: "https://github.com/rezasalehidev/node-security-check",
+  },
+  {
+    name: "django-security-check",
+    version: "0.1.0",
+    icon: "fa-shield",
+    lead:
+      "AST-powered security auditor & auto-fixer for Django and Django REST Framework. Catch raw SQL injection, mark_safe/|safe XSS, @csrf_exempt, DRF AllowAny leaks, insecure settings.py, and hardcoded secrets — with a 0–100 Security Score, --fix remediation, and SARIF output.",
+    badges: ["Django", "DRF", "Security", "PyPI", "CLI"],
+    stacks: ["django"],
+    features: [
+      {
+        title: "Views & DRF",
+        text: "Flags raw SQLi, mark_safe XSS, csrf_exempt, AllowAny, and unsafe pickle/yaml/subprocess.",
+        icon: "fa-bug",
+      },
+      {
+        title: "Settings & Secrets",
+        text: "Detects DEBUG=True, hardcoded SECRET_KEY, wildcard ALLOWED_HOSTS, and insecure cookies.",
+        icon: "fa-lock",
+      },
+      {
+        title: "Templates",
+        text: "Catches |safe, autoescape off, and missing noopener on external links.",
+        icon: "fa-file-code-o",
+      },
+      {
+        title: "CI / manage.py",
+        text: "Score + --fix, optional security_check management command, and SARIF for GitHub.",
+        icon: "fa-github",
+      },
+    ],
+    installCmd: "pip install django-security-check",
+    registry: "pypi",
+    packageUrl: "https://pypi.org/project/django-security-check/",
+    githubUrl: "https://github.com/rezasalehidev/django-security-check",
+  },
+  {
+    name: "django-migrate-doctor",
+    version: "0.1.0",
+    icon: "fa-stethoscope",
+    lead:
+      "Zero-downtime & AST-powered Django migration linter. Catch table-locking AddField/AlterField, non-concurrent indexes, destructive drops/renames, direct model imports, and merge conflicts — without connecting to a live database.",
+    badges: ["Django", "Migrations", "PostgreSQL", "PyPI", "CLI"],
+    stacks: ["django"],
+    features: [
+      {
+        title: "Locking Risks",
+        text: "Flags non-nullable AddField, AlterField null=False, and blocking indexes/constraints.",
+        icon: "fa-ban",
+      },
+      {
+        title: "Zero-Downtime",
+        text: "Catches RemoveField/RenameField/DeleteModel that break rolling deploys.",
+        icon: "fa-rocket",
+      },
+      {
+        title: "History Hygiene",
+        text: "Detects direct model imports, missing reverse_code, and conflicting migration prefixes.",
+        icon: "fa-sitemap",
+      },
+      {
+        title: "CI / manage.py",
+        text: "Safety Score, SARIF output, and optional safe_migrate management command.",
+        icon: "fa-github",
+      },
+    ],
+    installCmd: "pip install django-migrate-doctor",
+    registry: "pypi",
+    packageUrl: "https://pypi.org/project/django-migrate-doctor/",
+    githubUrl: "https://github.com/rezasalehidev/django-safe-migrate",
   },
 ];
 
@@ -295,7 +380,7 @@ const PackageCard = ({
           <i className={`fa ${pkg.icon}`} />
         </span>
         <div>
-          <p className="oss-eyebrow">npm package · v{pkg.version}</p>
+          <p className="oss-eyebrow">{REGISTRY_LABEL[pkg.registry]} package · v{pkg.version}</p>
           <h3 className="oss-title">{pkg.name}</h3>
         </div>
       </div>
@@ -340,12 +425,12 @@ const PackageCard = ({
     <div className="oss-actions">
       <a
         className="oss-btn oss-btn--primary"
-        href={pkg.npmUrl}
+        href={pkg.packageUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         <i className="fa fa-cube" aria-hidden="true" />
-        View on npm
+        View on {REGISTRY_LABEL[pkg.registry]}
       </a>
       <a
         className="oss-btn oss-btn--ghost"
@@ -386,9 +471,9 @@ export const OpenSource = (): JSX.Element => {
         <div className="section-title text-center" data-aos="fade-up">
           <h2>Open Source</h2>
           <p>
-            Packages I publish for Node.js, Angular, React, React Native, and
-            Three.js communities — free, MIT-licensed, and built for real product
-            work.
+            Packages I publish for Django, Node.js, Angular, React, React Native,
+            and Three.js communities — free, MIT-licensed, and built for real
+            product work.
           </p>
         </div>
 

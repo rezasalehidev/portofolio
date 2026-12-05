@@ -251,6 +251,22 @@ const projects: ProjectItem[] = [
     category: "open-source",
     tags: ["npm", "Node.js", "Security"],
   },
+  {
+    href: "https://pypi.org/project/django-security-check/",
+    title: "django-security-check",
+    description:
+      "AST-powered security auditor & auto-fixer for Django and DRF with score, --fix, and SARIF",
+    category: "open-source",
+    tags: ["PyPI", "Django", "Security"],
+  },
+  {
+    href: "https://pypi.org/project/django-migrate-doctor/",
+    title: "django-migrate-doctor",
+    description:
+      "Zero-downtime Django migration linter — locking AddField, destructive drops, and merge conflicts",
+    category: "open-source",
+    tags: ["PyPI", "Django", "Migrations"],
+  },
 ];
 
 type FilterKey = "all" | ProjectCategory;
