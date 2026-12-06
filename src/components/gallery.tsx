@@ -244,6 +244,38 @@ const projects: ProjectItem[] = [
     tags: ["npm", "Angular", "Datepicker"],
   },
   {
+    href: "https://www.npmjs.com/package/ngx-easy-timepicker",
+    title: "ngx-easy-timepicker",
+    description:
+      "Signal-first Angular timepicker — wheel, analog dial, slot grid, range, dark mode, zero deps",
+    category: "open-source",
+    tags: ["npm", "Angular", "Timepicker"],
+  },
+  {
+    href: "https://www.npmjs.com/package/ngx-easy-motion",
+    title: "ngx-easy-motion",
+    description:
+      "GSAP-style Angular animation engine — tweens, timelines, ScrollTrigger, spring, zero deps",
+    category: "open-source",
+    tags: ["npm", "Angular", "Animation"],
+  },
+  {
+    href: "https://www.npmjs.com/package/angular-smart-table-pro",
+    title: "angular-smart-table-pro",
+    description:
+      "Signal-first Angular DataGrid — server pagination/sort/filter, virtual scroll, Excel/CSV export",
+    category: "open-source",
+    tags: ["npm", "Angular", "DataGrid"],
+  },
+  {
+    href: "https://www.npmjs.com/package/angular-file-upload-pro",
+    title: "angular-file-upload-pro",
+    description:
+      "Signal-first Angular uploader — drag & drop, chunked pause/resume, progress/ETA, zero deps",
+    category: "open-source",
+    tags: ["npm", "Angular", "Upload"],
+  },
+  {
     href: "https://www.npmjs.com/package/node-env-doctor",
     title: "node-env-doctor",
     description:

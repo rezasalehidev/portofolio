@@ -250,6 +250,146 @@ const PACKAGES: OssPackage[] = [
     githubUrl: "https://github.com/rezasalehidev/ngx-easy-datepicker",
   },
   {
+    name: "ngx-easy-timepicker",
+    version: "0.1.0",
+    icon: "fa-clock-o",
+    lead:
+      "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Timepicker. Wheel columns, analog clock dial, quick slot grid, time range, custom skins, dark mode, presets, and Reactive Forms — zero third-party dependencies.",
+    badges: ["Angular", "Signals", "Timepicker", "Zoneless", "SSR"],
+    stacks: ["angular"],
+    features: [
+      {
+        title: "Multiple UIs",
+        text: "Wheel columns, analog dial, and quick slot grid for fast time selection.",
+        icon: "fa-clock-o",
+      },
+      {
+        title: "Range & Presets",
+        text: "Time range picking plus presets for common slots and schedules.",
+        icon: "fa-sliders",
+      },
+      {
+        title: "Forms Ready",
+        text: "Reactive Forms / ngModel friendly with Signal-first bindings.",
+        icon: "fa-wpforms",
+      },
+      {
+        title: "Zoneless & Theming",
+        text: "SSR-safe, dark mode, and custom skins with zero runtime dependencies.",
+        icon: "fa-paint-brush",
+      },
+    ],
+    installCmd: "npm install ngx-easy-timepicker",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ngx-easy-timepicker",
+    githubUrl: "https://github.com/rezasalehidev/ngx-easy-timepicker",
+  },
+  {
+    name: "ngx-easy-motion",
+    version: "0.1.0",
+    icon: "fa-film",
+    lead:
+      "GSAP-style animation engine built for Angular. Tweens (to/from/fromTo), sequenced timelines with Signals, stagger, ScrollTrigger & scrubbing, spring physics, 30+ easings, and standalone directives — Zoneless & SSR-safe with zero dependencies.",
+    badges: ["Angular", "Animation", "ScrollTrigger", "Zoneless", "SSR"],
+    stacks: ["angular"],
+    features: [
+      {
+        title: "Tweens & Timelines",
+        text: "to/from/fromTo tweens plus sequenced timelines driven by Angular Signals.",
+        icon: "fa-play",
+      },
+      {
+        title: "Scroll & Stagger",
+        text: "ScrollTrigger, scrubbing, and stagger helpers for scroll-linked motion.",
+        icon: "fa-arrows-v",
+      },
+      {
+        title: "Spring & Easings",
+        text: "Spring physics and 30+ easings without pulling in a heavy animation library.",
+        icon: "fa-magic",
+      },
+      {
+        title: "Directives",
+        text: "Standalone directives for declarative motion that stay Zoneless and SSR-safe.",
+        icon: "fa-code",
+      },
+    ],
+    installCmd: "npm install ngx-easy-motion",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ngx-easy-motion",
+    githubUrl: "https://github.com/rezasalehidev/ngx-easy-motion",
+  },
+  {
+    name: "angular-smart-table-pro",
+    version: "0.1.0",
+    icon: "fa-table",
+    lead:
+      "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Smart Table & DataGrid. Server-side pagination, sorting & filtering, column visibility, drag-and-drop column reordering, row selection, Excel/CSV export, virtual scrolling, and responsive mobile cards.",
+    badges: ["Angular", "DataGrid", "Virtual Scroll", "Zoneless", "SSR"],
+    stacks: ["angular"],
+    features: [
+      {
+        title: "Server-side Ops",
+        text: "Pagination, sorting, and filtering wired for real backend data flows.",
+        icon: "fa-server",
+      },
+      {
+        title: "Columns & Selection",
+        text: "Column visibility, drag-and-drop reorder, and flexible row selection.",
+        icon: "fa-columns",
+      },
+      {
+        title: "Export & Virtualize",
+        text: "Excel/CSV export plus virtual scrolling for large datasets.",
+        icon: "fa-download",
+      },
+      {
+        title: "Responsive Cards",
+        text: "Mobile-friendly card layout while staying Signal-first and Zoneless.",
+        icon: "fa-mobile",
+      },
+    ],
+    installCmd: "npm install angular-smart-table-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/angular-smart-table-pro",
+    githubUrl: "https://github.com/rezasalehidev/angular-smart-table-pro",
+  },
+  {
+    name: "angular-file-upload-pro",
+    version: "0.1.0",
+    icon: "fa-cloud-upload",
+    lead:
+      "Zero-dependency, Signal-first, Zoneless & SSR-safe Angular File Upload library. Drag & drop, multiple & chunked upload, pause/resume with checkpoints, live progress/speed/ETA, image preview, validation, queue management, and deep UI customization.",
+    badges: ["Angular", "Upload", "Chunked", "Zoneless", "SSR"],
+    stacks: ["angular"],
+    features: [
+      {
+        title: "Drag & Drop Queue",
+        text: "Multiple file queue with validation, previews, and customizable UI.",
+        icon: "fa-files-o",
+      },
+      {
+        title: "Chunked Upload",
+        text: "Chunked transfers with pause/resume checkpoints for large files.",
+        icon: "fa-pause",
+      },
+      {
+        title: "Live Progress",
+        text: "Progress, speed, and ETA signals for transparent upload feedback.",
+        icon: "fa-line-chart",
+      },
+      {
+        title: "Zoneless & SSR",
+        text: "Signal-first architecture with zero runtime dependencies.",
+        icon: "fa-bolt",
+      },
+    ],
+    installCmd: "npm install angular-file-upload-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/angular-file-upload-pro",
+    githubUrl: "https://github.com/rezasalehidev/angular-file-upload-pro",
+  },
+  {
     name: "node-env-doctor",
     version: "0.1.0",
     icon: "fa-stethoscope",
