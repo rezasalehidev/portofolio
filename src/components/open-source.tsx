@@ -215,6 +215,41 @@ const PACKAGES: OssPackage[] = [
     githubUrl: "https://github.com/rezasalehidev/ng-zoneless-check",
   },
   {
+    name: "ngx-easy-datepicker",
+    version: "0.1.0",
+    icon: "fa-calendar",
+    lead:
+      "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Datepicker. Single, range, multi-date, and time picking with built-in Gregorian & Jalali (Shamsi) calendars, presets, dark mode, and Reactive Forms — zero third-party dependencies.",
+    badges: ["Angular", "Signals", "Jalali", "Zoneless", "SSR"],
+    stacks: ["angular"],
+    features: [
+      {
+        title: "One Component",
+        text: "Single, range, multi-date, dual-month, presets, and time picker in one <ngx-datepicker>.",
+        icon: "fa-calendar-check-o",
+      },
+      {
+        title: "Gregorian + Jalali",
+        text: "Native Shamsi calendar math, Persian digits, Friday weekends, and automatic RTL.",
+        icon: "fa-globe",
+      },
+      {
+        title: "Forms Ready",
+        text: "ControlValueAccessor + Validator — works with Reactive Forms, ngModel, and Signals.",
+        icon: "fa-wpforms",
+      },
+      {
+        title: "Zoneless & SSR",
+        text: "OnPush + Signals, PLATFORM_ID-safe, themeable CSS variables, zero runtime deps.",
+        icon: "fa-bolt",
+      },
+    ],
+    installCmd: "npm install ngx-easy-datepicker",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ngx-easy-datepicker",
+    githubUrl: "https://github.com/rezasalehidev/ngx-easy-datepicker",
+  },
+  {
     name: "node-env-doctor",
     version: "0.1.0",
     icon: "fa-stethoscope",

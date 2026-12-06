@@ -236,6 +236,14 @@ const projects: ProjectItem[] = [
     tags: ["npm", "Angular", "Zoneless"],
   },
   {
+    href: "https://www.npmjs.com/package/ngx-easy-datepicker",
+    title: "ngx-easy-datepicker",
+    description:
+      "Signal-first Angular datepicker — single/range/time, Gregorian & Jalali, Zoneless & SSR-safe, zero deps",
+    category: "open-source",
+    tags: ["npm", "Angular", "Datepicker"],
+  },
+  {
     href: "https://www.npmjs.com/package/node-env-doctor",
     title: "node-env-doctor",
     description:
