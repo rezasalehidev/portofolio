@@ -460,6 +460,111 @@ const PACKAGES: OssPackage[] = [
     githubUrl: "https://github.com/rezasalehidev/node-security-check",
   },
   {
+    name: "cron-guard-pro",
+    version: "0.1.0",
+    icon: "fa-clock-o",
+    lead:
+      "Zero-dependency cron overlap prevention & distributed lock guard for Node.js. Redis locking with heartbeat renewal, AbortSignal timeouts, retry backoff, execution history, and multi-worker coordination across pods and processes.",
+    badges: ["Node.js", "Redis", "Cron", "Distributed Lock", "Zero deps"],
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Overlap Prevention",
+        text: "Skip or queue-latest strategies so concurrent ticks never double-run jobs.",
+        icon: "fa-ban",
+      },
+      {
+        title: "Redis Distributed Lock",
+        text: "Atomic SET NX + heartbeat renewal for safe multi-pod / multi-worker cron.",
+        icon: "fa-lock",
+      },
+      {
+        title: "Timeouts & Retry",
+        text: "AbortSignal job timeouts plus fixed/linear/exponential retry with jitter.",
+        icon: "fa-refresh",
+      },
+      {
+        title: "Scheduler Agnostic",
+        text: "Drop-in wrap() for node-cron, NestJS schedule, BullMQ, or interval helpers.",
+        icon: "fa-cogs",
+      },
+    ],
+    installCmd: "npm install cron-guard-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/cron-guard-pro",
+    githubUrl: "https://github.com/rezasalehidev/cron-guard-pro",
+  },
+  {
+    name: "log-sanitizer-pro",
+    version: "0.1.0",
+    icon: "fa-eye-slash",
+    lead:
+      "Zero-dependency log sanitizer for Node.js, Pino, and Winston. Automatically masks passwords, tokens, JWTs, API keys, emails, URL secrets, and Error headers with customizable rules — immutable and circular-safe.",
+    badges: ["Node.js", "Pino", "Winston", "Security", "Zero deps"],
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Secret Redaction",
+        text: "Masks passwords, tokens, JWTs, Bearer headers, and vendor API keys inline.",
+        icon: "fa-shield",
+      },
+      {
+        title: "Smart Email Mask",
+        text: "Turns user@example.com into u***@example.com in objects and free-form strings.",
+        icon: "fa-envelope",
+      },
+      {
+        title: "Pino & Winston",
+        text: "Drop-in hooks, formatters, and serializers without extra peer-deps bloat.",
+        icon: "fa-plug",
+      },
+      {
+        title: "Custom Rules",
+        text: "Partial/last4/hash masks, redactPaths, denyKeys/allowKeys, and Error-safe walks.",
+        icon: "fa-sliders",
+      },
+    ],
+    installCmd: "npm install log-sanitizer-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/log-sanitizer-pro",
+    githubUrl: "https://github.com/rezasalehidev/log-sanitizer-pro",
+  },
+  {
+    name: "api-drift-detector",
+    version: "0.1.0",
+    icon: "fa-exchange",
+    lead:
+      "Zero-dependency API drift detector for backend and frontend teams. Capture response schemas, detect breaking field removals and type changes, and generate interactive HTML plus CI-ready JSON reports before deploy.",
+    badges: ["Node.js", "API", "CI", "Schema Drift", "Zero deps"],
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Schema Snapshot",
+        text: "Infers field types, nested objects/arrays, nullability, and string formats.",
+        icon: "fa-camera",
+      },
+      {
+        title: "Breaking Changes",
+        text: "Classifies field_removed, type_changed, nullable shifts vs additive warnings.",
+        icon: "fa-exclamation-triangle",
+      },
+      {
+        title: "HTML & JSON Reports",
+        text: "Searchable HTML dashboard plus structured JSON for CI gates.",
+        icon: "fa-file-text-o",
+      },
+      {
+        title: "Offline Diff",
+        text: "Compare two payloads/snapshots instantly without a live service.",
+        icon: "fa-code-fork",
+      },
+    ],
+    installCmd: "npm install -D api-drift-detector",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/api-drift-detector",
+    githubUrl: "https://github.com/rezasalehidev/api-drift",
+  },
+  {
     name: "django-security-check",
     version: "0.1.0",
     icon: "fa-shield",

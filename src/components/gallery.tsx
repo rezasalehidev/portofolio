@@ -292,6 +292,30 @@ const projects: ProjectItem[] = [
     tags: ["npm", "Node.js", "Security"],
   },
   {
+    href: "https://www.npmjs.com/package/cron-guard-pro",
+    title: "cron-guard-pro",
+    description:
+      "Zero-dep cron overlap guard — Redis distributed locks, timeouts, retry, multi-worker safe",
+    category: "open-source",
+    tags: ["npm", "Node.js", "Cron"],
+  },
+  {
+    href: "https://www.npmjs.com/package/log-sanitizer-pro",
+    title: "log-sanitizer-pro",
+    description:
+      "Zero-dep log sanitizer for Node/Pino/Winston — masks secrets, JWTs, API keys, emails",
+    category: "open-source",
+    tags: ["npm", "Node.js", "Security"],
+  },
+  {
+    href: "https://www.npmjs.com/package/api-drift-detector",
+    title: "api-drift-detector",
+    description:
+      "Zero-dep API schema drift detector — breaking change classification, HTML & CI JSON reports",
+    category: "open-source",
+    tags: ["npm", "Node.js", "API"],
+  },
+  {
     href: "https://pypi.org/project/django-security-check/",
     title: "django-security-check",
     description:
