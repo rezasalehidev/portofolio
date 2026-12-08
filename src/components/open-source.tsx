@@ -6,6 +6,7 @@ interface OssFeature {
   icon: string;
 }
 
+type OssLayer = "frontend" | "backend";
 type OssStack = "angular" | "react-native" | "react" | "nodejs" | "django";
 type OssFilter = "all" | OssStack;
 type OssRegistry = "npm" | "pypi";
@@ -16,6 +17,7 @@ interface OssPackage {
   icon: string;
   lead: string;
   badges: string[];
+  layer: OssLayer;
   stacks: OssStack[];
   features: OssFeature[];
   installCmd: string;
@@ -24,14 +26,29 @@ interface OssPackage {
   githubUrl: string;
 }
 
-const FILTERS: { key: OssFilter; label: string }[] = [
+const LAYER_FILTERS: { key: "all" | OssLayer; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "frontend", label: "Frontend" },
+  { key: "backend", label: "Backend" },
+];
+
+const FRONTEND_STACKS: OssStack[] = ["angular", "react-native", "react"];
+const BACKEND_STACKS: OssStack[] = ["nodejs", "django"];
+
+const STACK_FILTERS: { key: OssFilter; label: string }[] = [
+  { key: "all", label: "All stacks" },
   { key: "django", label: "Django" },
   { key: "nodejs", label: "Node.js" },
   { key: "angular", label: "Angular" },
   { key: "react-native", label: "React Native / Expo" },
   { key: "react", label: "React" },
 ];
+
+const stacksForLayer = (layer: "all" | OssLayer): OssStack[] | null => {
+  if (layer === "frontend") return FRONTEND_STACKS;
+  if (layer === "backend") return BACKEND_STACKS;
+  return null;
+};
 
 const REGISTRY_LABEL: Record<OssRegistry, string> = {
   npm: "npm",
@@ -46,6 +63,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-native-dependency developer tools for React Native & Expo. Stream network traffic, inspect element trees & layout bounds, view logs and errors, edit storage, monitor FPS, track state stores, and run custom commands from a local dark-mode browser dashboard.",
     badges: ["React Native", "Expo", "Zero native deps", "TypeScript"],
+    layer: "frontend",
     stacks: ["react-native"],
     features: [
       {
@@ -81,6 +99,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Simple yet full-powered Three.js for React Native, Expo, and React.js. One unified API for 3D scenes and GLTF/GLB models — studio lighting presets, touch & mouse orbit controls, raycast picking, React hooks, and automatic GPU disposal.",
     badges: ["Three.js", "React Native", "Expo", "React.js", "TypeScript"],
+    layer: "frontend",
     stacks: ["react-native", "react"],
     features: [
       {
@@ -116,7 +135,8 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js. Catch insecure token storage, permissive WebViews, manifest vulnerabilities, exposed public env secrets, cleartext HTTP, and XSS sinks — with a 0–100 Security Score, --fix remediation, and SARIF output for CI.",
     badges: ["React Native", "Expo", "Next.js", "Security", "CLI"],
-    stacks: ["react-native", "react"],
+    layer: "backend",
+    stacks: ["nodejs"],
     features: [
       {
         title: "Mobile-first Rules",
@@ -151,6 +171,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-boilerplate, strictly typed Zod schema bridge for Angular Reactive Forms & Signals. Generate typed FormGroup/FormArray trees from Zod schemas, map .refine() cross-field errors onto child controls, track state with Signals, and persist drafts safely in SSR / Zoneless apps.",
     badges: ["Angular", "Zod", "Signals", "Reactive Forms", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -186,7 +207,8 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+. Detects NgZone dependencies, missing OnPush, SSR browser leaks, unclosed subscriptions, and template anti-patterns — with a 0–100 Readiness Score, --fix migrations, and SARIF output for CI.",
     badges: ["Angular", "Zoneless", "SSR", "Hydration", "CLI"],
-    stacks: ["angular"],
+    layer: "backend",
+    stacks: ["nodejs"],
     features: [
       {
         title: "Zoneless Rules",
@@ -221,6 +243,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Datepicker. Single, range, multi-date, and time picking with built-in Gregorian & Jalali (Shamsi) calendars, presets, dark mode, and Reactive Forms — zero third-party dependencies.",
     badges: ["Angular", "Signals", "Jalali", "Zoneless", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -256,6 +279,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Timepicker. Wheel columns, analog clock dial, quick slot grid, time range, custom skins, dark mode, presets, and Reactive Forms — zero third-party dependencies.",
     badges: ["Angular", "Signals", "Timepicker", "Zoneless", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -291,6 +315,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "GSAP-style animation engine built for Angular. Tweens (to/from/fromTo), sequenced timelines with Signals, stagger, ScrollTrigger & scrubbing, spring physics, 30+ easings, and standalone directives — Zoneless & SSR-safe with zero dependencies.",
     badges: ["Angular", "Animation", "ScrollTrigger", "Zoneless", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -326,6 +351,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-boilerplate, Signal-first, Zoneless & SSR-safe Angular Smart Table & DataGrid. Server-side pagination, sorting & filtering, column visibility, drag-and-drop column reordering, row selection, Excel/CSV export, virtual scrolling, and responsive mobile cards.",
     badges: ["Angular", "DataGrid", "Virtual Scroll", "Zoneless", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -361,6 +387,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-dependency, Signal-first, Zoneless & SSR-safe Angular File Upload library. Drag & drop, multiple & chunked upload, pause/resume with checkpoints, live progress/speed/ETA, image preview, validation, queue management, and deep UI customization.",
     badges: ["Angular", "Upload", "Chunked", "Zoneless", "SSR"],
+    layer: "frontend",
     stacks: ["angular"],
     features: [
       {
@@ -396,7 +423,8 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Type-safe runtime environment validator + AST-powered .env drift, secret leak, and .env.example sync CLI for Node.js, Next.js, Vite, and TypeScript. Validate env on boot with defineEnv, catch undeclared process.env keys, and sync .env.example automatically.",
     badges: ["Node.js", "TypeScript", "dotenv", "Next.js", "CLI"],
-    stacks: ["nodejs", "react"],
+    layer: "backend",
+    stacks: ["nodejs"],
     features: [
       {
         title: "Runtime defineEnv",
@@ -431,6 +459,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered backend security auditor for Node.js, Express, Fastify, Hono, Koa, and NestJS. Catch SQL injection, SSRF, command injection, path traversal, weak JWT/crypto, insecure CORS, and hardcoded secrets — with a 0–100 Security Score, --fix, and SARIF output.",
     badges: ["Node.js", "Express", "NestJS", "Security", "CLI"],
+    layer: "backend",
     stacks: ["nodejs"],
     features: [
       {
@@ -466,6 +495,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-dependency cron overlap prevention & distributed lock guard for Node.js. Redis locking with heartbeat renewal, AbortSignal timeouts, retry backoff, execution history, and multi-worker coordination across pods and processes.",
     badges: ["Node.js", "Redis", "Cron", "Distributed Lock", "Zero deps"],
+    layer: "backend",
     stacks: ["nodejs"],
     features: [
       {
@@ -501,6 +531,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-dependency log sanitizer for Node.js, Pino, and Winston. Automatically masks passwords, tokens, JWTs, API keys, emails, URL secrets, and Error headers with customizable rules — immutable and circular-safe.",
     badges: ["Node.js", "Pino", "Winston", "Security", "Zero deps"],
+    layer: "backend",
     stacks: ["nodejs"],
     features: [
       {
@@ -536,6 +567,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-dependency API drift detector for backend and frontend teams. Capture response schemas, detect breaking field removals and type changes, and generate interactive HTML plus CI-ready JSON reports before deploy.",
     badges: ["Node.js", "API", "CI", "Schema Drift", "Zero deps"],
+    layer: "backend",
     stacks: ["nodejs"],
     features: [
       {
@@ -571,6 +603,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered security auditor & auto-fixer for Django and Django REST Framework. Catch raw SQL injection, mark_safe/|safe XSS, @csrf_exempt, DRF AllowAny leaks, insecure settings.py, and hardcoded secrets — with a 0–100 Security Score, --fix remediation, and SARIF output.",
     badges: ["Django", "DRF", "Security", "PyPI", "CLI"],
+    layer: "backend",
     stacks: ["django"],
     features: [
       {
@@ -606,6 +639,7 @@ const PACKAGES: OssPackage[] = [
     lead:
       "Zero-downtime & AST-powered Django migration linter. Catch table-locking AddField/AlterField, non-concurrent indexes, destructive drops/renames, direct model imports, and merge conflicts — without connecting to a live database.",
     badges: ["Django", "Migrations", "PostgreSQL", "PyPI", "CLI"],
+    layer: "backend",
     stacks: ["django"],
     features: [
       {
@@ -735,15 +769,44 @@ const PackageCard = ({
 );
 
 export const OpenSource = (): JSX.Element => {
-  const [filter, setFilter] = useState<OssFilter>("all");
+  const [layer, setLayer] = useState<"all" | OssLayer>("all");
+  const [stack, setStack] = useState<OssFilter>("all");
+
+  const layerPackages = useMemo(
+    () =>
+      layer === "all"
+        ? PACKAGES
+        : PACKAGES.filter((pkg) => pkg.layer === layer),
+    [layer]
+  );
+
+  const availableStacks = useMemo(() => {
+    const allowed = stacksForLayer(layer);
+    const present = new Set<OssStack>();
+    layerPackages.forEach((pkg) => {
+      pkg.stacks.forEach((item) => {
+        if (!allowed || allowed.includes(item)) {
+          present.add(item);
+        }
+      });
+    });
+    return STACK_FILTERS.filter(
+      (item) => item.key === "all" || present.has(item.key as OssStack)
+    );
+  }, [layer, layerPackages]);
 
   const visiblePackages = useMemo(
     () =>
-      filter === "all"
-        ? PACKAGES
-        : PACKAGES.filter((pkg) => pkg.stacks.includes(filter)),
-    [filter]
+      stack === "all"
+        ? layerPackages
+        : layerPackages.filter((pkg) => pkg.stacks.includes(stack)),
+    [layerPackages, stack]
   );
+
+  const handleLayerChange = (next: "all" | OssLayer): void => {
+    setLayer(next);
+    setStack("all");
+  };
 
   return (
     <div id="open-source">
@@ -757,25 +820,46 @@ export const OpenSource = (): JSX.Element => {
           </p>
         </div>
 
-        <div
-          className="oss-filters"
-          role="tablist"
-          aria-label="Filter open source packages"
-          data-aos="fade-up"
-          data-aos-delay="80"
-        >
-          {FILTERS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === item.key}
-              className={`oss-filter${filter === item.key ? " is-active" : ""}`}
-              onClick={() => setFilter(item.key)}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="oss-filter-groups" data-aos="fade-up" data-aos-delay="80">
+          <div
+            className="oss-filters oss-filters--layer"
+            role="tablist"
+            aria-label="Filter by frontend or backend"
+          >
+            {LAYER_FILTERS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={layer === item.key}
+                className={`oss-filter oss-filter--layer${
+                  layer === item.key ? " is-active" : ""
+                }`}
+                onClick={() => handleLayerChange(item.key)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="oss-filters oss-filters--stack"
+            role="tablist"
+            aria-label="Filter by stack"
+          >
+            {availableStacks.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={stack === item.key}
+                className={`oss-filter${stack === item.key ? " is-active" : ""}`}
+                onClick={() => setStack(item.key)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="oss-list">
