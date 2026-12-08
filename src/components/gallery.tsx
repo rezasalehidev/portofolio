@@ -276,6 +276,14 @@ const projects: ProjectItem[] = [
     tags: ["npm", "Angular", "Upload"],
   },
   {
+    href: "https://www.npmjs.com/package/ng-webgl",
+    title: "ng-webgl",
+    description:
+      "Lightweight WebGL 1/2 framework for TypeScript & Angular — shaders, FBO/MRT, Signals, SSR-safe",
+    category: "open-source",
+    tags: ["npm", "Angular", "WebGL"],
+  },
+  {
     href: "https://www.npmjs.com/package/node-env-doctor",
     title: "node-env-doctor",
     description:

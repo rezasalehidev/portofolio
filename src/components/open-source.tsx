@@ -417,6 +417,42 @@ const PACKAGES: OssPackage[] = [
     githubUrl: "https://github.com/rezasalehidev/angular-file-upload-pro",
   },
   {
+    name: "ng-webgl",
+    version: "0.1.0",
+    icon: "fa-cube",
+    lead:
+      "Lightweight WebGL 1 & WebGL 2 framework for TypeScript and Angular. Context lifecycle, shaders, buffers, textures, FBO/MRT, instancing, render passes, and Signal-first canvas helpers — Zone-less and SSR-safe.",
+    badges: ["Angular", "WebGL 1/2", "Signals", "Zoneless", "SSR"],
+    layer: "frontend",
+    stacks: ["angular"],
+    features: [
+      {
+        title: "WebGL 1 & 2 Core",
+        text: "Unified renderer with context lost/restored recovery and GPU capability detection.",
+        icon: "fa-desktop",
+      },
+      {
+        title: "Shaders & GPU Resources",
+        text: "Shader reflection, VAO/instancing, textures, cubemaps, and FBO/MRT pipelines.",
+        icon: "fa-magic",
+      },
+      {
+        title: "Render Passes",
+        text: "Continuous or on-demand loops, multi-pass pipelines, and performance HUD metrics.",
+        icon: "fa-film",
+      },
+      {
+        title: "Angular Signals",
+        text: "<ng-webgl-canvas>, directives, and provideNgWebGL — Zone-less and SSR-safe.",
+        icon: "fa-bolt",
+      },
+    ],
+    installCmd: "npm install ng-webgl",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/ng-webgl",
+    githubUrl: "https://github.com/rezasalehidev/ng-webgl",
+  },
+  {
     name: "node-env-doctor",
     version: "0.1.0",
     icon: "fa-stethoscope",
