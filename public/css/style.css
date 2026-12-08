@@ -606,6 +606,14 @@ header .intro-text {
 	border-radius: 18px;
 	padding: 26px 28px;
 	box-shadow: 0 10px 28px rgba(31, 56, 110, 0.05);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.experience-card:hover {
+	transform: translateY(-3px);
+	border-color: #d5e0f7;
+	box-shadow: 0 16px 34px rgba(31, 56, 110, 0.09);
 }
 
 .experience-card-header {
@@ -1168,8 +1176,8 @@ header .intro-text {
 	padding: 10px 16px;
 	border-radius: 999px;
 	cursor: pointer;
-	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-		box-shadow 0.2s ease;
+	transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+		box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .oss-filter--layer {
@@ -1183,6 +1191,7 @@ header .intro-text {
 	border-color: #608dfd;
 	color: #608dfd;
 	outline: none;
+	transform: translateY(-1px);
 }
 
 .oss-filter.is-active {
@@ -1190,6 +1199,12 @@ header .intro-text {
 	border-color: transparent;
 	color: #fff;
 	box-shadow: 0 8px 18px rgba(99, 114, 255, 0.25);
+}
+
+.oss-filter.is-active:hover,
+.oss-filter.is-active:focus {
+	color: #fff;
+	transform: translateY(-1px);
 }
 
 .oss-list {
@@ -1207,6 +1222,18 @@ header .intro-text {
 	padding: 32px 34px;
 	box-shadow: 0 14px 36px rgba(31, 56, 110, 0.07);
 	text-align: left;
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.oss-card:hover {
+	transform: translateY(-4px);
+	border-color: #d5e0f7;
+	box-shadow: 0 20px 42px rgba(31, 56, 110, 0.1);
+}
+
+.oss-card:hover .oss-brand-mark {
+	transform: scale(1.06) rotate(-3deg);
 }
 
 .oss-card-top {
@@ -1235,6 +1262,7 @@ header .intro-text {
 	color: #fff;
 	font-size: 22px;
 	box-shadow: 0 10px 22px rgba(99, 114, 255, 0.28);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .oss-eyebrow {
@@ -2848,13 +2876,14 @@ header .intro-text {
 	white-space: nowrap;
 	text-decoration: none;
 	box-shadow: 0 6px 14px rgba(31, 56, 110, 0.06);
-	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-		box-shadow 0.2s ease, transform 0.2s ease;
+	transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+		box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-bazaar-link i {
 	color: #3ddc84;
 	font-size: 15px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-bazaar-link:hover,
@@ -2862,8 +2891,13 @@ header .intro-text {
 	border-color: #608dfd;
 	color: #608dfd;
 	box-shadow: 0 10px 18px rgba(99, 114, 255, 0.14);
-	transform: translateY(-1px);
+	transform: translateY(-2px);
 	outline: none;
+}
+
+.nav-bazaar-link:hover i,
+.nav-bazaar-link:focus i {
+	transform: scale(1.12) rotate(-6deg);
 }
 
 .portfolio-gooey-nav {
@@ -2873,6 +2907,35 @@ header .intro-text {
 .portfolio-gooey-nav .navbar-brand {
 	float: none;
 	margin: 0;
+	position: relative;
+	display: inline-block;
+	transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		letter-spacing 0.25s ease;
+}
+
+.portfolio-gooey-nav .navbar-brand::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -2px;
+	width: 0;
+	height: 2px;
+	border-radius: 999px;
+	background: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-gooey-nav .navbar-brand:hover,
+.portfolio-gooey-nav .navbar-brand:focus {
+	color: #608dfd;
+	transform: translateY(-1px);
+	letter-spacing: 0.8px;
+	text-decoration: none;
+}
+
+.portfolio-gooey-nav .navbar-brand:hover::after,
+.portfolio-gooey-nav .navbar-brand:focus::after {
+	width: 100%;
 }
 
 .portfolio-gooey-nav .gooey-nav-container {
@@ -2891,6 +2954,11 @@ header .intro-text {
 	padding: 0;
 }
 
+.portfolio-gooey-nav .gooey-nav-container nav ul li {
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		color 0.25s ease;
+}
+
 .portfolio-gooey-nav .gooey-nav-container nav ul li,
 .portfolio-gooey-nav .gooey-nav-container nav ul li a {
 	color: #555;
@@ -2903,6 +2971,46 @@ header .intro-text {
 	font-weight: 500;
 	letter-spacing: 0.04em;
 	text-decoration: none;
+	position: relative;
+	transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		letter-spacing 0.25s ease;
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li a::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: 0.35em;
+	width: 0;
+	height: 2px;
+	border-radius: 999px;
+	background: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	transform: translateX(-50%);
+	opacity: 0;
+	transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):hover,
+.portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):focus-within {
+	transform: translateY(-2px);
+	color: #608dfd;
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):hover a,
+.portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):focus-within a {
+	color: #608dfd;
+	letter-spacing: 0.06em;
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):hover a::before,
+.portfolio-gooey-nav
+	.gooey-nav-container
+	nav
+	ul
+	li:not(.active):focus-within
+	a::before {
+	width: 58%;
+	opacity: 1;
 }
 
 .portfolio-gooey-nav .gooey-nav-container nav ul li.active,
@@ -2959,6 +3067,13 @@ header .intro-text {
 	text-transform: uppercase;
 	text-decoration: none;
 	letter-spacing: 0.4px;
+	transition: color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.portfolio-staggered-menu .sm-logo-text:hover,
+.portfolio-staggered-menu .sm-logo-text:focus {
+	color: #608dfd;
+	letter-spacing: 0.7px;
 }
 
 .portfolio-staggered-menu .sm-toggle {
