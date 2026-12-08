@@ -1,10 +1,10 @@
 {
     "Header": {
         "title": "Reza Salehi",
-        "paragraph": "Full-stack specialist with a strong frontend focus—building polished web and app experiences, plus AI-powered product features."
+        "paragraph": "Full-Stack Developer building web and mobile products end to end — strong frontend craft, solid backend delivery, and AI-powered features when they matter."
     },
     "About": {
-        "paragraph": "Self-taught full-stack web and mobile developer with {{years}} years of professional experience across product companies and remote teams. Strong frontend skills in React, Vue, and Angular, plus backend delivery with Node.js, NestJS, Django, and Flask. Hands-on with AI engineering—RAG, LLM integration, vector databases, AI agents, prompt engineering, LangChain/LangGraph, and embeddings. Excellent teamwork, communication, and timeline ownership—passionate about learning and new opportunities.",
+        "paragraph": "Full-stack web and mobile developer with {{years}} years across product companies and remote teams. I ship polished UIs in React, Vue, and Angular, build backends with Node.js, NestJS, Django, and Flask, and add AI features like RAG and LLM workflows when the product needs them. Clear communicator, reliable teammate, always learning.",
         "careerStartYear": 2017
     },
     "Experience": [
