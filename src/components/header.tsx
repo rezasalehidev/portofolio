@@ -2,13 +2,19 @@ import React from "react";
 import ParticleText from "./particle-text";
 import SpecularButton from "./react-bits/specular-button";
 import type { HeaderData } from "../types/portfolio";
+import { useLocale } from "../context/locale-context";
 
 interface HeaderProps {
   data?: HeaderData;
 }
 
 export const Header = ({ data }: HeaderProps): JSX.Element => {
+  const { t, locale } = useLocale();
   const title = data?.title ?? "Reza Salehi";
+  const fontFamily =
+    locale === "fa"
+      ? "Vazirmatn, Raleway, sans-serif"
+      : "Raleway, sans-serif";
 
   return (
     <header id="header">
@@ -21,6 +27,7 @@ export const Header = ({ data }: HeaderProps): JSX.Element => {
               <div className="col-md-10 col-md-offset-1 col-xs-12 intro-text">
                 <div className="intro-particle" data-aos="fade-down">
                   <ParticleText
+                    key={`${locale}-${title}`}
                     text={title}
                     particleSize={2.2}
                     density={4}
@@ -35,7 +42,7 @@ export const Header = ({ data }: HeaderProps): JSX.Element => {
                     trigger="mount"
                     fontSize="clamp(2.6rem, 10vw, 6.5rem)"
                     fontWeight={800}
-                    fontFamily="Raleway, sans-serif"
+                    fontFamily={fontFamily}
                     glow
                   />
                 </div>
@@ -65,7 +72,7 @@ export const Header = ({ data }: HeaderProps): JSX.Element => {
                     autoAnimate
                     className="hero-specular-btn"
                   >
-                    About me
+                    {t("header.ctaAbout")}
                   </SpecularButton>
                   <SpecularButton
                     href="#portfolio"
@@ -81,7 +88,7 @@ export const Header = ({ data }: HeaderProps): JSX.Element => {
                     autoAnimate
                     className="hero-specular-btn hero-specular-btn-outline"
                   >
-                    View projects
+                    {t("header.ctaProjects")}
                   </SpecularButton>
                 </div>
               </div>

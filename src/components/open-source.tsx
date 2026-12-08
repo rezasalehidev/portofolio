@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from "react";
+import { useLocale } from "../context/locale-context";
+import type { UiKey } from "../i18n/ui";
 
 interface OssFeature {
   title: string;
@@ -26,17 +28,17 @@ interface OssPackage {
   githubUrl: string;
 }
 
-const LAYER_FILTERS: { key: "all" | OssLayer; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "frontend", label: "Frontend" },
-  { key: "backend", label: "Backend" },
+const LAYER_FILTERS: { key: "all" | OssLayer; labelKey: UiKey }[] = [
+  { key: "all", labelKey: "oss.all" },
+  { key: "frontend", labelKey: "oss.frontend" },
+  { key: "backend", labelKey: "oss.backend" },
 ];
 
 const FRONTEND_STACKS: OssStack[] = ["angular", "react-native", "react"];
 const BACKEND_STACKS: OssStack[] = ["nodejs", "django"];
 
-const STACK_FILTERS: { key: OssFilter; label: string }[] = [
-  { key: "all", label: "All stacks" },
+const STACK_FILTERS: { key: OssFilter; label: string; labelKey?: UiKey }[] = [
+  { key: "all", label: "All stacks", labelKey: "oss.allStacks" },
   { key: "django", label: "Django" },
   { key: "nodejs", label: "Node.js" },
   { key: "angular", label: "Angular" },
@@ -715,9 +717,19 @@ const copyInstall = (command: string): void => {
 const PackageCard = ({
   pkg,
   index,
+  copyLabel,
+  viewRegistryLabel,
+  githubLabel,
+  docsLabel,
+  isRtl,
 }: {
   pkg: OssPackage;
   index: number;
+  copyLabel: string;
+  viewRegistryLabel: string;
+  githubLabel: string;
+  docsLabel: string;
+  isRtl: boolean;
 }): JSX.Element => (
   <article
     className="oss-card"
@@ -765,10 +777,10 @@ const PackageCard = ({
         type="button"
         className="oss-copy"
         onClick={() => copyInstall(pkg.installCmd)}
-        title="Copy install command"
+        title={copyLabel}
       >
         <i className="fa fa-clone" aria-hidden="true" />
-        Copy
+        {copyLabel}
       </button>
     </div>
 
@@ -780,7 +792,7 @@ const PackageCard = ({
         rel="noopener noreferrer"
       >
         <i className="fa fa-cube" aria-hidden="true" />
-        View on {REGISTRY_LABEL[pkg.registry]}
+        {viewRegistryLabel}
       </a>
       <a
         className="oss-btn oss-btn--ghost"
@@ -789,7 +801,7 @@ const PackageCard = ({
         rel="noopener noreferrer"
       >
         <i className="fa fa-github" aria-hidden="true" />
-        GitHub
+        {githubLabel}
       </a>
       <a
         className="oss-btn oss-btn--ghost"
@@ -797,14 +809,15 @@ const PackageCard = ({
         target="_blank"
         rel="noopener noreferrer"
       >
-        Docs
-        <span aria-hidden="true"> →</span>
+        {docsLabel}
+        <span aria-hidden="true">{isRtl ? " ←" : " →"}</span>
       </a>
     </div>
   </article>
 );
 
 export const OpenSource = (): JSX.Element => {
+  const { t, isRtl } = useLocale();
   const [layer, setLayer] = useState<"all" | OssLayer>("all");
   const [stack, setStack] = useState<OssFilter>("all");
 
@@ -848,12 +861,8 @@ export const OpenSource = (): JSX.Element => {
     <div id="open-source">
       <div className="container">
         <div className="section-title text-center" data-aos="fade-up">
-          <h2>Open Source</h2>
-          <p>
-            Packages I publish for Django, Node.js, Angular, React, React Native,
-            and Three.js communities — free, MIT-licensed, and built for real
-            product work.
-          </p>
+          <h2>{t("oss.title")}</h2>
+          <p>{t("oss.subtitle")}</p>
         </div>
 
         <div className="oss-filter-groups" data-aos="fade-up" data-aos-delay="80">
@@ -873,7 +882,7 @@ export const OpenSource = (): JSX.Element => {
                 }`}
                 onClick={() => handleLayerChange(item.key)}
               >
-                {item.label}
+                {t(item.labelKey)}
               </button>
             ))}
           </div>
@@ -892,7 +901,7 @@ export const OpenSource = (): JSX.Element => {
                 className={`oss-filter${stack === item.key ? " is-active" : ""}`}
                 onClick={() => setStack(item.key)}
               >
-                {item.label}
+                {item.labelKey ? t(item.labelKey) : item.label}
               </button>
             ))}
           </div>
@@ -900,7 +909,18 @@ export const OpenSource = (): JSX.Element => {
 
         <div className="oss-list">
           {visiblePackages.map((pkg, index) => (
-            <PackageCard key={pkg.name} pkg={pkg} index={index} />
+            <PackageCard
+              key={pkg.name}
+              pkg={pkg}
+              index={index}
+              copyLabel={t("oss.copy")}
+              viewRegistryLabel={
+                pkg.registry === "pypi" ? t("oss.viewPypi") : t("oss.viewNpm")
+              }
+              githubLabel={t("oss.github")}
+              docsLabel={t("oss.docs")}
+              isRtl={isRtl}
+            />
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { AboutData } from "../types/portfolio";
+import { useLocale } from "../context/locale-context";
 
 interface AboutProps {
   data?: AboutData;
@@ -16,6 +17,7 @@ const formatAboutParagraph = (paragraph: string, years: number): string =>
   paragraph.replace(/\{\{\s*years\s*\}\}/g, String(years));
 
 export const About = ({ data }: AboutProps): JSX.Element => {
+  const { t } = useLocale();
   const years = getYearsOfExperience(
     data?.careerStartYear ?? DEFAULT_CAREER_START_YEAR
   );
@@ -29,7 +31,7 @@ export const About = ({ data }: AboutProps): JSX.Element => {
         <div className="row about-row">
           <div className="col-xs-12 col-md-6">
             <div className="about-text" data-aos="fade-right">
-              <h2 data-aos="fade-up">About me</h2>
+              <h2 data-aos="fade-up">{t("about.title")}</h2>
               <p data-aos="fade-up" data-aos-delay="100">
                 {paragraph}
               </p>

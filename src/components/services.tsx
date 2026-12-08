@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import type { ServiceItem } from "../types/portfolio";
+import { useLocale } from "../context/locale-context";
+import type { UiKey } from "../i18n/ui";
 import "./services.css";
 
 interface ServicesProps {
@@ -49,13 +51,13 @@ const CATEGORY_META: Record<
 };
 
 // "All Skills" is the first item on the left side
-const TABS: { key: FilterKey; label: string; glyph: string }[] = [
-  { key: "all", label: "All Skills", glyph: "✦" },
-  { key: "frontend", label: "Frontend", glyph: "⚡" },
-  { key: "mobile", label: "Mobile", glyph: "📱" },
-  { key: "backend", label: "Backend", glyph: "🗄️" },
-  { key: "ai", label: "AI Engineering", glyph: "✨" },
-  { key: "devops", label: "DevOps", glyph: "⚙️" },
+const TABS: { key: FilterKey; labelKey: UiKey; glyph: string }[] = [
+  { key: "all", labelKey: "skills.all", glyph: "✦" },
+  { key: "frontend", labelKey: "skills.frontend", glyph: "⚡" },
+  { key: "mobile", labelKey: "skills.mobile", glyph: "📱" },
+  { key: "backend", labelKey: "skills.backend", glyph: "🗄️" },
+  { key: "ai", labelKey: "skills.ai", glyph: "✨" },
+  { key: "devops", labelKey: "skills.devops", glyph: "⚙️" },
 ];
 
 const FRONTEND_SET = new Set([
@@ -310,6 +312,7 @@ const CategoryCard = ({
 };
 
 export const Services = ({ data }: ServicesProps): JSX.Element => {
+  const { t } = useLocale();
   // Default selected tab is "all"
   const [activeTab, setActiveTab] = useState<FilterKey>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -402,12 +405,12 @@ export const Services = ({ data }: ServicesProps): JSX.Element => {
         domainsLabel: "Specialized Domains",
       };
     }
-    const tabObj = TABS.find((t) => t.key === activeTab);
+    const tabObj = TABS.find((tab) => tab.key === activeTab);
     return {
-      skillsLabel: `${tabObj ? tabObj.label : ""} Technologies`,
+      skillsLabel: `${tabObj ? t(tabObj.labelKey) : ""} Technologies`,
       domainsLabel: "Specialized Domain",
     };
-  }, [isSearching, activeTab, activeSkillsCount, activeDomainsCount]);
+  }, [isSearching, activeTab, activeSkillsCount, activeDomainsCount, t]);
 
   return (
     <div id="services">
@@ -418,10 +421,8 @@ export const Services = ({ data }: ServicesProps): JSX.Element => {
             <span className="taste-skills-kicker-dot" aria-hidden="true" />
             <span>Technical Capabilities</span>
           </div>
-          <h2 className="taste-skills-title">Skills &amp; Engineering Arsenal</h2>
-          <p className="taste-skills-subtitle">
-            Battle-tested technologies delivering end-to-end reliability across responsive web, cross-platform mobile apps, scalable microservices, and AI integrations.
-          </p>
+          <h2 className="taste-skills-title">{t("skills.title")}</h2>
+          <p className="taste-skills-subtitle">{t("skills.subtitle")}</p>
         </div>
 
         {/* Dynamic Stats Strip */}
@@ -466,7 +467,7 @@ export const Services = ({ data }: ServicesProps): JSX.Element => {
                 }}
               >
                 <span className="taste-skills-tab-glyph" aria-hidden="true">{tab.glyph}</span>
-                <span>{tab.label}</span>
+                <span>{t(tab.labelKey)}</span>
                 <span className="taste-skills-tab-count">{countFor(tab.key)}</span>
               </button>
             ))}
@@ -497,7 +498,7 @@ export const Services = ({ data }: ServicesProps): JSX.Element => {
                 setActiveTab("all");
               }}
             >
-              Reset to All Skills
+              {t("skills.all")}
             </button>
           </div>
         )}

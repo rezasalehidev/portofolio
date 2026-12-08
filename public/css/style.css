@@ -1,13 +1,99 @@
+:root {
+	--bg-page: #ffffff;
+	--bg-soft: #f7f9fc;
+	--bg-card: #ffffff;
+	--bg-elevated: #f3f6ff;
+	--bg-muted: #eef3ff;
+	--text-primary: #333333;
+	--text-body: #555555;
+	--text-muted: #738198;
+	--text-strong: #222222;
+	--border-subtle: #e6ebf5;
+	--border-strong: #d9e2f2;
+	--accent: #608dfd;
+	--accent-strong: #6372ff;
+	--accent-soft: #5ca9fb;
+	--nav-bg: rgba(255, 255, 255, 0.95);
+	--nav-bg-scrolled: rgba(255, 255, 255, 0.72);
+	--nav-text: #555555;
+	--nav-brand: #333333;
+	--shadow-soft: 0 10px 28px rgba(31, 56, 110, 0.05);
+	--shadow-hover: 0 16px 36px rgba(31, 56, 110, 0.12);
+	--filter-bg: #ffffff;
+	--filter-text: #445;
+	--chip-bg: #f7f9fc;
+	--oss-install-bg: #121826;
+	--oss-install-border: #1f2937;
+	--contact-bg: linear-gradient(135deg, #3f5bcc 0%, #5ca9fb 100%);
+	--hero-overlay: linear-gradient(
+		180deg,
+		rgba(15, 40, 80, 0.18) 0%,
+		rgba(15, 40, 80, 0.08) 55%,
+		rgba(255, 255, 255, 0.15) 100%
+	);
+}
+
+[data-theme="dark"] {
+	--bg-page: #0b1220;
+	--bg-soft: #101826;
+	--bg-card: #121a2b;
+	--bg-elevated: #182234;
+	--bg-muted: #1a2438;
+	--text-primary: #ffffff;
+	--text-body: #ffffff;
+	--text-muted: #e8eefc;
+	--text-strong: #ffffff;
+	--border-subtle: #243148;
+	--border-strong: #31405c;
+	--accent: #7aa2ff;
+	--accent-strong: #7b86ff;
+	--accent-soft: #5ca9fb;
+	--nav-bg: rgba(11, 18, 32, 0.94);
+	--nav-bg-scrolled: rgba(11, 18, 32, 0.78);
+	--nav-text: #ffffff;
+	--nav-brand: #ffffff;
+	--shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.28);
+	--shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.38);
+	--filter-bg: #152033;
+	--filter-text: #ffffff;
+	--chip-bg: #152033;
+	--oss-install-bg: #070b14;
+	--oss-install-border: #1f2937;
+	--contact-bg: linear-gradient(135deg, #1d2b55 0%, #2d4f8f 100%);
+	--hero-overlay: linear-gradient(
+		180deg,
+		rgba(5, 10, 22, 0.45) 0%,
+		rgba(5, 10, 22, 0.28) 55%,
+		rgba(11, 18, 32, 0.55) 100%
+	);
+}
+
 body,
 html {
 	font-family: "Open Sans", sans-serif;
 	text-rendering: optimizeLegibility !important;
 	-webkit-font-smoothing: antialiased !important;
-	color: #555;
+	color: var(--text-body);
 	font-weight: 400;
 	min-height: 100vh;
-	background: #fff;
+	background: var(--bg-page);
 	overflow-x: hidden;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.locale-fa body,
+html.locale-fa {
+	font-family: "Vazirmatn", "Open Sans", sans-serif;
+}
+
+html.locale-fa h2,
+html.locale-fa h3,
+html.locale-fa h4,
+html.locale-fa .navbar-brand,
+html.locale-fa .oss-title,
+html.locale-fa .portfolio-card-title,
+html.locale-fa .experience-role {
+	font-family: "Vazirmatn", "Raleway", sans-serif;
 }
 
 *,
@@ -36,18 +122,18 @@ h2 {
 	margin: 0 0 20px 0;
 	font-weight: 800;
 	font-size: 36px;
-	color: #333;
+	color: var(--text-primary);
 }
 
 h3 {
 	font-size: 20px;
 	font-weight: 600;
-	color: #333;
+	color: var(--text-primary);
 }
 
 h4 {
 	font-size: 18px;
-	color: #333;
+	color: var(--text-primary);
 	font-weight: 600;
 }
 
@@ -596,7 +682,7 @@ header .intro-text {
 	margin: 24px 0;
 	text-align: left;
 	font-size: 16px;
-	color: #555;
+	color: var(--text-body);
 	max-width: 52ch;
 }
 
@@ -613,7 +699,7 @@ header .intro-text {
 #experience .section-title p {
 	max-width: 640px;
 	margin: 0 auto;
-	color: #666;
+	color: var(--text-body);
 	font-size: 16px;
 	line-height: 1.6;
 }
@@ -654,7 +740,7 @@ header .intro-text {
 	margin: 0 0 6px;
 	font-size: 20px;
 	font-weight: 700;
-	color: #222;
+	color: var(--text-strong);
 }
 
 .experience-company {
@@ -685,13 +771,13 @@ header .intro-text {
 .experience-period {
 	font-size: 13px;
 	font-weight: 700;
-	color: #445;
+	color: var(--text-body);
 	letter-spacing: 0.02em;
 }
 
 .experience-location {
 	font-size: 13px;
-	color: #777;
+	color: var(--text-body);
 }
 
 .experience-extras {
@@ -743,7 +829,7 @@ header .intro-text {
 	margin-bottom: 10px;
 	font-size: 14px;
 	line-height: 1.65;
-	color: #555;
+	color: var(--text-body);
 	text-align: left;
 }
 
@@ -809,14 +895,14 @@ header .intro-text {
 	background:
 		radial-gradient(circle at 12% 18%, rgba(92, 169, 251, 0.18), transparent 34%),
 		radial-gradient(circle at 88% 8%, rgba(99, 114, 255, 0.16), transparent 30%),
-		linear-gradient(180deg, #eef3ff 0%, #f7f9fc 48%, #f7f9fc 100%);
-	color: #555;
+		linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-page) 48%, var(--bg-page) 100%);
+	color: var(--text-body);
 }
 
 .skills-note {
 	max-width: 620px;
 	margin: 0 auto;
-	color: #666;
+	color: var(--text-body);
 	font-size: 16px;
 	line-height: 1.6;
 	font-weight: 500;
@@ -1361,7 +1447,7 @@ header .intro-text {
 	margin: 0 0 22px;
 	font-size: 15px;
 	line-height: 1.7;
-	color: #555;
+	color: var(--text-body);
 	max-width: 72ch;
 }
 
@@ -1589,7 +1675,7 @@ header .intro-text {
 	max-width: 640px;
 	margin: 0 auto;
 	font-weight: 500;
-	color: #666;
+	color: var(--text-body);
 	font-size: 16px;
 	line-height: 1.6;
 }
@@ -2143,14 +2229,14 @@ header .intro-text {
 	margin: 0 0 8px;
 	font-size: 20px;
 	font-weight: 700;
-	color: #222;
+	color: var(--text-strong);
 }
 
 .portfolio-card-desc {
 	margin: 0 0 14px;
 	font-size: 14px;
 	line-height: 1.55;
-	color: #666;
+	color: var(--text-body);
 	flex: 1;
 }
 
@@ -2314,16 +2400,21 @@ header .intro-text {
 /* Contact form section (before Get in touch) */
 .contact-form-section {
 	padding: 90px 0 70px;
-	background: #f7f9fc;
+	background: var(--bg-soft);
+	color: var(--text-body);
 }
 
 .contact-form-section .section-title {
 	margin-bottom: 36px;
 }
 
+.contact-form-section .section-title h2 {
+	color: var(--text-strong);
+}
+
 .contact-form-section .section-title p {
 	font-size: 16px;
-	color: #666;
+	color: var(--text-body);
 	max-width: 560px;
 	margin: 0 auto;
 }
@@ -2344,7 +2435,7 @@ header .intro-text {
 	float: none;
 	display: block;
 	margin-bottom: 8px;
-	color: #445;
+	color: var(--text-body);
 	font-size: 13px;
 	font-weight: 600;
 	letter-spacing: 0.03em;
@@ -2357,17 +2448,17 @@ header .intro-text {
 	padding: 12px 14px;
 	font-size: 15px;
 	line-height: 1.45;
-	color: #333;
-	background-color: #fff;
+	color: var(--text-strong);
+	background-color: var(--bg-card);
 	background-image: none;
-	border: 1px solid #d9e0ef;
+	border: 1px solid var(--border-strong);
 	border-radius: 10px;
 	box-shadow: none;
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .contact-form-section .form-control:focus {
-	border-color: #5ca9fb;
+	border-color: var(--accent-soft);
 	outline: 0;
 	box-shadow: 0 0 0 3px rgba(92, 169, 251, 0.2);
 }
@@ -2450,19 +2541,61 @@ header .intro-text {
 }
 
 .form-control::-webkit-input-placeholder {
-	color: #777;
+	color: var(--text-muted);
 }
 
 .form-control:-moz-placeholder {
-	color: #777;
+	color: var(--text-muted);
 }
 
 .form-control::-moz-placeholder {
-	color: #777;
+	color: var(--text-muted);
 }
 
 .form-control:-ms-input-placeholder {
-	color: #777;
+	color: var(--text-muted);
+}
+
+.contact-form-section .form-control::placeholder {
+	color: var(--text-muted);
+	opacity: 1;
+}
+
+[data-theme="dark"] .contact-form-section {
+	background: var(--bg-soft);
+	color: #ffffff;
+}
+
+[data-theme="dark"] .contact-form-section .section-title h2,
+[data-theme="dark"] .contact-form-section .section-title p,
+[data-theme="dark"] .contact-form-section .contact-form label {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .contact-form-section .form-control {
+	background-color: #182234 !important;
+	border-color: #3a4f73 !important;
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .contact-form-section .form-control::placeholder,
+[data-theme="dark"] .contact-form-section .form-control::-webkit-input-placeholder,
+[data-theme="dark"] .contact-form-section .form-control::-moz-placeholder,
+[data-theme="dark"] .contact-form-section .form-control:-ms-input-placeholder {
+	color: #d7e0f2 !important;
+	opacity: 1 !important;
+}
+
+[data-theme="dark"] .contact-form-section .contact-feedback.is-success {
+	background: rgba(46, 160, 67, 0.18);
+	color: #8dff9f;
+	border-color: rgba(46, 160, 67, 0.35);
+}
+
+[data-theme="dark"] .contact-form-section .contact-feedback.is-error {
+	background: rgba(255, 90, 120, 0.12);
+	color: #ffb3c2;
+	border-color: rgba(255, 90, 120, 0.28);
 }
 
 .contact-row {
@@ -3147,6 +3280,37 @@ header .intro-text {
 	box-shadow: 0 4px 14px rgba(99, 114, 255, 0.18);
 }
 
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li a {
+	color: #ffffff;
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li.active,
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li.active a {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li::after {
+	background: linear-gradient(to right, #3d6fd8 0%, #4f5fd6 100%);
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container .effect.filter::after {
+	background: linear-gradient(to right, #3d6fd8 0%, #4f5fd6 100%);
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.55);
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container .effect.text {
+	color: #ffffff;
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container .effect.text.active {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li.active {
+	color: #ffffff !important;
+	text-shadow: none;
+}
+
 .portfolio-staggered-menu {
 	z-index: 600 !important;
 }
@@ -3241,4 +3405,322 @@ header .intro-text {
 		transform: none !important;
 		animation: none !important;
 	}
+}
+
+/* ===== Theme token remaps ===== */
+h2, h3, h4, h5 {
+	color: var(--text-primary);
+}
+
+a {
+	color: var(--accent);
+}
+
+a:hover,
+a:focus {
+	color: var(--accent);
+}
+
+#menu.navbar-default {
+	background-color: var(--nav-bg);
+	box-shadow: var(--shadow-soft);
+}
+
+#menu.blur-active {
+	background-color: var(--nav-bg-scrolled);
+}
+
+#menu a.navbar-brand,
+.portfolio-gooey-nav .navbar-brand {
+	color: var(--nav-brand);
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li,
+.portfolio-gooey-nav .gooey-nav-container nav ul li a,
+.portfolio-gooey-nav .gooey-nav-container .effect.text {
+	color: var(--nav-text);
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li.active,
+.portfolio-gooey-nav .gooey-nav-container nav ul li.active a,
+.portfolio-gooey-nav .gooey-nav-container .effect.text.active {
+	color: #1f386e;
+}
+
+.portfolio-gooey-nav .gooey-nav-container nav ul li::after,
+.portfolio-gooey-nav .gooey-nav-container .effect.filter::after {
+	background: #ffffff;
+	box-shadow: 0 4px 14px rgba(99, 114, 255, 0.18);
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li.active,
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li.active a,
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container .effect.text.active {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li::after,
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container .effect.filter::after {
+	background: linear-gradient(to right, #3d6fd8 0%, #4f5fd6 100%) !important;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.55) !important;
+}
+
+.nav-bazaar-link,
+.skills-filter,
+.portfolio-filter,
+.oss-filter {
+	background: var(--filter-bg);
+	border-color: var(--border-strong);
+	color: var(--filter-text);
+}
+
+#about,
+#portfolio {
+	background: var(--bg-soft);
+}
+
+#experience {
+	background: var(--bg-soft);
+}
+
+#services {
+	background:
+		radial-gradient(circle at 12% 18%, rgba(92, 169, 251, 0.12), transparent 34%),
+		radial-gradient(circle at 88% 8%, rgba(99, 114, 255, 0.1), transparent 30%),
+		linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-page) 48%, var(--bg-page) 100%);
+	color: var(--text-body);
+}
+
+#open-source {
+	background:
+		radial-gradient(circle at 8% 20%, rgba(92, 169, 251, 0.1), transparent 36%),
+		radial-gradient(circle at 92% 12%, rgba(99, 114, 255, 0.08), transparent 32%),
+		linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-page) 52%, var(--bg-page) 100%);
+}
+
+.experience-card,
+.skills-group-card,
+.portfolio-card-link,
+.oss-card {
+	background: var(--bg-card);
+	border-color: var(--border-subtle);
+	box-shadow: var(--shadow-soft);
+	color: var(--text-body);
+}
+
+.experience-role,
+.oss-title,
+.portfolio-card-title,
+.skills-group-title,
+.taste-skills-title {
+	color: var(--text-strong) !important;
+}
+
+.experience-period,
+.portfolio-card-desc,
+.oss-lead,
+.skills-group-blurb,
+.taste-skills-subtitle,
+.section-title p,
+.portfolio-note,
+.oss-features span,
+#about p,
+.experience-highlights li,
+.experience-location,
+.experience-extras,
+.skills-note,
+.skills-legend-item,
+.taste-skills-stat-lbl,
+.taste-skills-console-blurb,
+.taste-skill-name,
+.taste-skills-empty,
+.oss-features strong,
+.contact-feedback {
+	color: var(--text-body) !important;
+}
+
+.experience-tech-tag,
+.oss-badge,
+.portfolio-card-tags li,
+.skills-chip {
+	background: var(--bg-muted);
+	color: var(--accent);
+	border-color: var(--border-subtle);
+}
+
+.skills-chip {
+	background: var(--chip-bg);
+}
+
+.oss-features li {
+	background: var(--bg-elevated);
+	border-color: var(--border-subtle);
+}
+
+.oss-feature-icon {
+	background: var(--bg-card);
+	border-color: var(--border-strong);
+	color: var(--accent);
+}
+
+.oss-install {
+	background: var(--oss-install-bg);
+	border-color: var(--oss-install-border);
+}
+
+#contact {
+	background: var(--contact-bg);
+}
+
+#footer {
+	background: var(--bg-soft);
+}
+
+#footer p {
+	color: var(--text-muted);
+}
+
+.intro .overlay {
+	background: var(--hero-overlay);
+}
+
+.portfolio-staggered-menu .staggered-menu-header {
+	background: var(--nav-bg);
+}
+
+.portfolio-staggered-menu .sm-logo-text {
+	color: var(--nav-brand);
+}
+
+.site-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: 8px;
+}
+
+.site-control-group {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	border-radius: 999px;
+	border: 1px solid var(--border-strong);
+	background: var(--filter-bg);
+	box-shadow: var(--shadow-soft);
+}
+
+.site-control-btn {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--filter-text);
+	font-family: "Raleway", "Vazirmatn", sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	padding: 7px 10px;
+	border-radius: 999px;
+	cursor: pointer;
+	line-height: 1;
+	transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.site-control-btn.is-active {
+	background: linear-gradient(to right, var(--accent-soft) 0%, var(--accent-strong) 100%);
+	color: #fff;
+}
+
+.site-control-btn:hover,
+.site-control-btn:focus {
+	outline: none;
+	transform: translateY(-1px);
+}
+
+.site-theme-btn {
+	width: 36px;
+	height: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	border: 1px solid var(--border-strong);
+	background: var(--filter-bg);
+	color: var(--filter-text);
+	cursor: pointer;
+	box-shadow: var(--shadow-soft);
+	transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-theme-btn:hover,
+.site-theme-btn:focus {
+	color: var(--accent);
+	border-color: var(--accent);
+	transform: translateY(-1px);
+	outline: none;
+}
+
+.site-controls--mobile {
+	width: 100%;
+	justify-content: flex-start;
+	padding: 8px 0 4px;
+	margin: 0;
+}
+
+.sm-panel-extra {
+	margin-top: 18px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):hover a,
+[data-theme="dark"] .portfolio-gooey-nav .gooey-nav-container nav ul li:not(.active):focus-within a {
+	color: var(--accent);
+}
+
+[data-theme="dark"] .portfolio-bazaar-banner {
+	background: var(--bg-card);
+	border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .portfolio-bazaar-copy strong {
+	color: var(--text-strong);
+}
+
+[data-theme="dark"] .portfolio-bazaar-copy em {
+	color: var(--text-body);
+}
+
+
+html[dir="rtl"] .nav-desktop-row,
+html[dir="rtl"] .nav-desktop-links,
+html[dir="rtl"] .intro-actions,
+html[dir="rtl"] .oss-actions,
+html[dir="rtl"] .oss-badges,
+html[dir="rtl"] .portfolio-filters,
+html[dir="rtl"] .oss-filters,
+html[dir="rtl"] .skills-filters {
+	direction: rtl;
+}
+
+html[dir="rtl"] .experience-highlights li,
+html[dir="rtl"] #about p,
+html[dir="rtl"] .about-text,
+html[dir="rtl"] .portfolio-card-body,
+html[dir="rtl"] .oss-card {
+	text-align: right;
+}
+
+html[dir="rtl"] .experience-highlights li {
+	padding-left: 0;
+	padding-right: 18px;
+}
+
+html[dir="rtl"] .experience-highlights li:before {
+	left: auto;
+	right: 0;
+}
+
+html[dir="rtl"] #about h2::after {
+	left: auto;
+	right: 0;
 }

@@ -62,6 +62,16 @@ declare module "react" {
     deps?: readonly unknown[]
   ): T;
 
+  export interface Context<T> {
+    Provider: FC<{ value: T; children?: ReactNode }>;
+    Consumer: FC<{
+      children: (value: T) => ReactNode;
+    }>;
+  }
+
+  export function createContext<T>(defaultValue: T): Context<T>;
+  export function useContext<T>(context: Context<T>): T;
+
   const React: {
     StrictMode: FC<{ children?: ReactNode }>;
     useEffect: typeof useEffect;
@@ -70,6 +80,8 @@ declare module "react" {
     useRef: typeof useRef;
     useMemo: typeof useMemo;
     useCallback: typeof useCallback;
+    createContext: typeof createContext;
+    useContext: typeof useContext;
     FC: FC;
   };
 

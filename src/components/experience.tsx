@@ -1,20 +1,20 @@
 import React from "react";
 import type { ExperienceItem } from "../types/portfolio";
+import { useLocale } from "../context/locale-context";
 
 interface ExperienceProps {
   data?: ExperienceItem[];
 }
 
 export const Experience = ({ data }: ExperienceProps): JSX.Element => {
+  const { t } = useLocale();
+
   return (
     <div id="experience">
       <div className="container">
         <div className="section-title text-center" data-aos="fade-up">
-          <h2>Professional Experience</h2>
-          <p>
-            Roles across product companies and remote teams, focused on
-            full-stack delivery, frontend architecture, and scalable systems.
-          </p>
+          <h2>{t("experience.title")}</h2>
+          <p>{t("experience.subtitle")}</p>
         </div>
 
         <div className="experience-timeline">

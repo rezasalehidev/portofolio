@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import type { ProjectCategory, ProjectItem } from "../types/portfolio";
+import { useLocale } from "../context/locale-context";
+import type { UiKey } from "../i18n/ui";
 
 const projects: ProjectItem[] = [
   {
@@ -343,21 +345,21 @@ const projects: ProjectItem[] = [
 
 type FilterKey = "all" | ProjectCategory;
 
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "web", label: "Web" },
-  { key: "mobile", label: "Mobile" },
-  { key: "dashboard", label: "Dashboards" },
-  { key: "bots", label: "Telegram Bots" },
-  { key: "open-source", label: "Open Source" },
+const FILTER_KEYS: { key: FilterKey; labelKey: UiKey }[] = [
+  { key: "all", labelKey: "projects.all" },
+  { key: "web", labelKey: "projects.web" },
+  { key: "mobile", labelKey: "projects.mobile" },
+  { key: "dashboard", labelKey: "projects.dashboard" },
+  { key: "bots", labelKey: "projects.bots" },
+  { key: "open-source", labelKey: "projects.openSource" },
 ];
 
-const CATEGORY_LABEL: Record<ProjectCategory, string> = {
-  web: "Web",
-  mobile: "Mobile",
-  dashboard: "Dashboard",
-  bots: "Telegram Bot",
-  "open-source": "Open Source",
+const CATEGORY_LABEL_KEYS: Record<ProjectCategory, UiKey> = {
+  web: "projects.web",
+  mobile: "projects.mobile",
+  dashboard: "projects.dashboard",
+  bots: "projects.bots",
+  "open-source": "projects.openSource",
 };
 
 const getPreviewHost = (href: string): string => {
@@ -498,6 +500,7 @@ const ProjectPreview = ({
 };
 
 export const Gallery = (): JSX.Element => {
+  const { t, isRtl } = useLocale();
   const [filter, setFilter] = useState<FilterKey>("all");
 
   const visibleProjects = useMemo(
@@ -512,13 +515,12 @@ export const Gallery = (): JSX.Element => {
     <div id="portfolio" className="text-center">
       <div className="container">
         <div className="section-title" data-aos="fade-up">
-          <h2>Projects</h2>
+          <h2>{t("projects.title")}</h2>
           <p className="portfolio-note" data-aos="fade-up" data-aos-delay="100">
-            Selected product work across web apps, mobile clients, dashboards, and
-            Telegram bots.
+            {t("projects.note")}
           </p>
           <p className="portfolio-note portfolio-note--vpn" data-aos="fade-up" data-aos-delay="150">
-            Please turn on your VPN before opening some live demos.
+            {t("projects.vpn")}
           </p>
         </div>
 
@@ -529,7 +531,7 @@ export const Gallery = (): JSX.Element => {
           data-aos="fade-up"
           data-aos-delay="150"
         >
-          {FILTERS.map((item) => (
+          {FILTER_KEYS.map((item) => (
             <button
               key={item.key}
               type="button"
@@ -540,7 +542,7 @@ export const Gallery = (): JSX.Element => {
               }`}
               onClick={() => setFilter(item.key)}
             >
-              {item.label}
+              {t(item.labelKey)}
             </button>
           ))}
         </div>
@@ -558,15 +560,12 @@ export const Gallery = (): JSX.Element => {
               <i className="fa fa-android" />
             </span>
             <span className="portfolio-bazaar-copy">
-              <strong>Cafe Bazaar developer profile</strong>
-              <em>
-                Browse my published Android apps on Cafe Bazaar — Iran Zamin
-                programming group
-              </em>
+              <strong>{t("projects.bazaarTitle")}</strong>
+              <em>{t("projects.bazaarCopy")}</em>
             </span>
             <span className="portfolio-bazaar-cta">
-              View apps
-              <span aria-hidden="true"> →</span>
+              {t("projects.bazaarCta")}
+              <span aria-hidden="true">{isRtl ? " ←" : " →"}</span>
             </span>
           </a>
         )}
@@ -590,7 +589,7 @@ export const Gallery = (): JSX.Element => {
                   className={`portfolio-card-media portfolio-card-media--${project.category}`}
                 >
                   <span className="portfolio-card-badge">
-                    {CATEGORY_LABEL[project.category]}
+                    {t(CATEGORY_LABEL_KEYS[project.category])}
                   </span>
                   <ProjectPreview project={project} />
                 </div>
@@ -607,8 +606,8 @@ export const Gallery = (): JSX.Element => {
                     </ul>
                   ) : null}
                   <span className="portfolio-card-cta">
-                    View project
-                    <span aria-hidden="true"> →</span>
+                    {t("projects.view")}
+                    <span aria-hidden="true">{isRtl ? " ←" : " →"}</span>
                   </span>
                 </div>
               </a>

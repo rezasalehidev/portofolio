@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import type { ContactData } from "../types/portfolio";
 import SpecularButton from "./react-bits/specular-button";
+import { useLocale } from "../context/locale-context";
 
 interface ContactProps {
   data?: ContactData;
@@ -32,6 +33,7 @@ const isValidEmail = (value: string): boolean =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
 export const Contact = ({ data }: ContactProps): JSX.Element => {
+  const { t } = useLocale();
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [feedback, setFeedback] = useState("");
@@ -108,9 +110,9 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
       <div id="message" className="contact-form-section">
         <div className="container">
           <div className="section-title text-center" data-aos="fade-up">
-            <h2>Contact</h2>
+            <h2>{t("contact.messageTitle")}</h2>
             <p data-aos="fade-up" data-aos-delay="100">
-              Send a message and I will get back to you as soon as I can.
+              {t("contact.messageSubtitle")}
             </p>
           </div>
 
@@ -124,13 +126,13 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
             <div className="row">
               <div className="col-md-6">
                 <div className="form-group">
-                  <label htmlFor="contact-name">Name</label>
+                  <label htmlFor="contact-name">{t("contact.name")}</label>
                   <input
                     id="contact-name"
                     type="text"
                     name="name"
                     className="form-control"
-                    placeholder="Your name"
+                    placeholder={t("contact.name")}
                     value={form.name}
                     onChange={handleChange}
                     disabled={status === "sending"}
@@ -141,7 +143,7 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
               </div>
               <div className="col-md-6">
                 <div className="form-group">
-                  <label htmlFor="contact-email">Email</label>
+                  <label htmlFor="contact-email">{t("contact.email")}</label>
                   <input
                     id="contact-email"
                     type="email"
@@ -159,13 +161,13 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="contact-message">Message</label>
+              <label htmlFor="contact-message">{t("contact.message")}</label>
               <textarea
                 id="contact-message"
                 name="message"
                 className="form-control"
                 rows={5}
-                placeholder="Tell me about your project or opportunity..."
+                placeholder={t("contact.messageSubtitle")}
                 value={form.message}
                 onChange={handleChange}
                 disabled={status === "sending"}
@@ -200,7 +202,7 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
                 autoAnimate
                 className="contact-specular-btn"
               >
-                {status === "sending" ? "Sending..." : "Send message"}
+                {status === "sending" ? t("contact.sending") : t("contact.send")}
               </SpecularButton>
             </div>
           </form>
@@ -210,9 +212,9 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
       <div id="contact">
         <div className="container">
           <div className="section-title text-center" data-aos="fade-up">
-            <h2>Get in touch</h2>
+            <h2>{t("contact.getInTouch")}</h2>
             <p data-aos="fade-up" data-aos-delay="100">
-              Feel free to reach out for collaborations or opportunities.
+              {t("contact.getInTouchCopy")}
             </p>
           </div>
 
@@ -224,7 +226,7 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
             >
               <div className="contact-item">
                 <span>
-                  <i className="fa fa-map-marker"></i> Address
+                  <i className="fa fa-map-marker"></i> {t("contact.address")}
                 </span>
                 <p>{data?.address ?? "loading"}</p>
               </div>
@@ -236,7 +238,7 @@ export const Contact = ({ data }: ContactProps): JSX.Element => {
             >
               <div className="contact-item">
                 <span>
-                  <i className="fa fa-envelope-o"></i> Email
+                  <i className="fa fa-envelope-o"></i> {t("contact.emailLabel")}
                 </span>
                 <p>
                   {data?.email ? (
