@@ -198,6 +198,46 @@ const projects: ProjectItem[] = [
     tags: ["Real Estate", "Marketplace"],
   },
   {
+    href: "https://mntn-landing-gules.vercel.app/",
+    title: "MNTN Hiking Guide",
+    description:
+      "Angular landing page for a hiking guide — trail levels, gear tips, and mountain adventure storytelling",
+    category: "web",
+    tags: ["Angular", "Landing", "Hiking"],
+  },
+  {
+    href: "https://hydra-landing-seven.vercel.app/",
+    title: "Hydra VR",
+    description:
+      "Angular marketing site for a VR studio — immersive hero, services, tech stack, and build process",
+    category: "web",
+    tags: ["Angular", "Landing", "VR"],
+  },
+  {
+    href: "https://grand0-hotel.vercel.app/",
+    title: "Grand Hotel",
+    description:
+      "Angular hotel booking landing with featured stays, ratings, and nearby property discovery",
+    category: "web",
+    tags: ["Angular", "Landing", "Hotel"],
+  },
+  {
+    href: "https://gol-o0-giah.vercel.app/",
+    title: "Gol o Giah",
+    description:
+      "Angular storefront landing for a flowers and plants shop with a clean product-focused layout",
+    category: "web",
+    tags: ["Angular", "Landing", "E-commerce"],
+  },
+  {
+    href: "https://real0-estate-landing.vercel.app/",
+    title: "Estatein",
+    description:
+      "Angular real-estate landing with featured listings, client stories, FAQs, and property search CTAs",
+    category: "web",
+    tags: ["Angular", "Landing", "Real Estate"],
+  },
+  {
     href: "https://www.npmjs.com/package/react-native-devpulse",
     title: "react-native-devpulse",
     description:
