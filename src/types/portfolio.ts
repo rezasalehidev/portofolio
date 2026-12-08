@@ -69,17 +69,22 @@ export interface LandingPageData {
   Team?: TeamMember[];
 }
 
-export type ProjectCategory =
-  | "web"
-  | "mobile"
-  | "dashboard"
-  | "bots"
-  | "open-source";
+export type ProjectCategory = "web" | "mobile" | "bots" | "open-source";
+
+export type ProjectStack =
+  | "angular"
+  | "react"
+  | "vue"
+  | "react-native"
+  | "nodejs"
+  | "django";
 
 export interface ProjectItem {
   href: string;
   title: string;
   description?: string;
   category: ProjectCategory;
+  /** Framework/runtime this project or package targets */
+  stacks?: ProjectStack[];
   tags?: string[];
 }

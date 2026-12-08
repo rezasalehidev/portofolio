@@ -1424,6 +1424,86 @@ header .intro-text {
 	font-family: "Raleway", sans-serif;
 }
 
+.oss-stack-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.oss-stack-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	border: 1px solid transparent;
+	line-height: 1;
+}
+
+.oss-stack-chip--angular {
+	background: rgba(221, 0, 49, 0.12);
+	border-color: rgba(221, 0, 49, 0.28);
+	color: #c4002c;
+}
+
+.oss-stack-chip--react {
+	background: rgba(8, 126, 164, 0.12);
+	border-color: rgba(8, 126, 164, 0.28);
+	color: #067a9e;
+}
+
+.oss-stack-chip--react-native {
+	background: rgba(97, 218, 251, 0.16);
+	border-color: rgba(97, 218, 251, 0.4);
+	color: #0b7ea4;
+}
+
+.oss-stack-chip--nodejs {
+	background: rgba(83, 158, 67, 0.14);
+	border-color: rgba(83, 158, 67, 0.3);
+	color: #3f7d32;
+}
+
+.oss-stack-chip--django {
+	background: rgba(9, 46, 32, 0.1);
+	border-color: rgba(9, 46, 32, 0.22);
+	color: #0b3d2c;
+}
+
+[data-theme="dark"] .oss-stack-chip--angular {
+	background: rgba(221, 0, 49, 0.22);
+	border-color: rgba(255, 140, 160, 0.35);
+	color: #ffb3c0;
+}
+
+[data-theme="dark"] .oss-stack-chip--react {
+	background: rgba(8, 126, 164, 0.24);
+	border-color: rgba(140, 230, 255, 0.35);
+	color: #9fe7ff;
+}
+
+[data-theme="dark"] .oss-stack-chip--react-native {
+	background: rgba(97, 218, 251, 0.18);
+	border-color: rgba(97, 218, 251, 0.35);
+	color: #9fe7ff;
+}
+
+[data-theme="dark"] .oss-stack-chip--nodejs {
+	background: rgba(83, 158, 67, 0.22);
+	border-color: rgba(140, 210, 120, 0.35);
+	color: #b6e3a8;
+}
+
+[data-theme="dark"] .oss-stack-chip--django {
+	background: rgba(70, 160, 120, 0.18);
+	border-color: rgba(120, 200, 160, 0.3);
+	color: #9fd9b8;
+}
+
 .oss-badges {
 	display: flex;
 	flex-wrap: wrap;
@@ -1686,12 +1766,48 @@ header .intro-text {
 	color: #5570ef;
 }
 
+.portfolio-filter-groups {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0 24px;
+}
+
 .portfolio-filters {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 10px;
-	margin: 8px 0 24px;
+	margin: 0;
+}
+
+.portfolio-filters--stack {
+	padding: 4px;
+	border-radius: 999px;
+	border: 1px solid var(--border-subtle);
+	background: var(--bg-elevated);
+}
+
+.portfolio-filter--stack {
+	padding: 8px 14px;
+	font-size: 12px;
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.portfolio-filter--stack.is-active {
+	background: var(--bg-card);
+	border-color: var(--border-strong);
+	color: var(--accent);
+	box-shadow: var(--shadow-soft);
+}
+
+[data-theme="dark"] .portfolio-filter--stack.is-active {
+	color: #ffffff;
+	background: #243556;
+	border-color: #3a4f73;
 }
 
 .portfolio-bazaar-banner {
@@ -1912,6 +2028,73 @@ header .intro-text {
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
+}
+
+.portfolio-card-stacks {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+	max-width: 58%;
+}
+
+.portfolio-card-stack {
+	padding: 6px 10px;
+	border-radius: 999px;
+	backdrop-filter: blur(8px);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	color: #fff;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.portfolio-card-stack--angular {
+	background: rgba(221, 0, 49, 0.82);
+	border-color: rgba(255, 180, 190, 0.45);
+}
+
+.portfolio-card-stack--react {
+	background: rgba(8, 126, 164, 0.86);
+	border-color: rgba(140, 230, 255, 0.4);
+}
+
+.portfolio-card-stack--vue {
+	background: rgba(66, 184, 131, 0.88);
+	border-color: rgba(180, 245, 210, 0.4);
+}
+
+.portfolio-card-stack--react-native {
+	background: rgba(14, 165, 233, 0.9);
+	border-color: rgba(186, 230, 253, 0.45);
+}
+
+.portfolio-card-stack--nodejs {
+	background: rgba(83, 158, 67, 0.92);
+	border-color: rgba(187, 247, 208, 0.4);
+}
+
+.portfolio-card-stack--django {
+	background: rgba(15, 81, 50, 0.92);
+	border-color: rgba(167, 243, 208, 0.35);
+}
+
+html[dir="rtl"] .portfolio-card-badge {
+	left: auto;
+	right: 14px;
+}
+
+html[dir="rtl"] .portfolio-card-stacks {
+	right: auto;
+	left: 14px;
+	justify-content: flex-start;
 }
 
 .portfolio-preview {
@@ -3696,6 +3879,7 @@ html[dir="rtl"] .nav-desktop-links,
 html[dir="rtl"] .intro-actions,
 html[dir="rtl"] .oss-actions,
 html[dir="rtl"] .oss-badges,
+html[dir="rtl"] .portfolio-filter-groups,
 html[dir="rtl"] .portfolio-filters,
 html[dir="rtl"] .oss-filters,
 html[dir="rtl"] .skills-filters {

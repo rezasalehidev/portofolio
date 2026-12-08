@@ -25,13 +25,19 @@ export type UiKey =
   | "projects.all"
   | "projects.web"
   | "projects.mobile"
-  | "projects.dashboard"
   | "projects.bots"
   | "projects.openSource"
   | "projects.view"
   | "projects.bazaarTitle"
   | "projects.bazaarCopy"
   | "projects.bazaarCta"
+  | "projects.stackAll"
+  | "projects.stackAngular"
+  | "projects.stackReact"
+  | "projects.stackVue"
+  | "projects.stackReactNative"
+  | "projects.stackNode"
+  | "projects.stackDjango"
   | "oss.title"
   | "oss.subtitle"
   | "oss.all"
@@ -92,7 +98,6 @@ export const UI_STRINGS: Record<"en" | "fa", Dictionary> = {
     "projects.all": "All",
     "projects.web": "Web",
     "projects.mobile": "Mobile",
-    "projects.dashboard": "Dashboards",
     "projects.bots": "Telegram Bots",
     "projects.openSource": "Open Source",
     "projects.view": "View project",
@@ -100,6 +105,13 @@ export const UI_STRINGS: Record<"en" | "fa", Dictionary> = {
     "projects.bazaarCopy":
       "Browse my published Android apps on Cafe Bazaar — Iran Zamin programming group",
     "projects.bazaarCta": "View apps",
+    "projects.stackAll": "All stacks",
+    "projects.stackAngular": "Angular",
+    "projects.stackReact": "React",
+    "projects.stackVue": "Vue",
+    "projects.stackReactNative": "React Native",
+    "projects.stackNode": "Node.js",
+    "projects.stackDjango": "Django",
     "oss.title": "Open Source",
     "oss.subtitle":
       "Packages I publish for Django, Node.js, Angular, React, React Native, and Three.js communities — free, MIT-licensed, and built for real product work.",
@@ -160,7 +172,6 @@ export const UI_STRINGS: Record<"en" | "fa", Dictionary> = {
     "projects.all": "همه",
     "projects.web": "وب",
     "projects.mobile": "موبایل",
-    "projects.dashboard": "داشبورد",
     "projects.bots": "ربات تلگرام",
     "projects.openSource": "متن‌باز",
     "projects.view": "مشاهده پروژه",
@@ -168,6 +179,13 @@ export const UI_STRINGS: Record<"en" | "fa", Dictionary> = {
     "projects.bazaarCopy":
       "اپ‌های اندروید منتشرشده من در کافه بازار — گروه برنامه‌نویسی ایران‌زمین",
     "projects.bazaarCta": "مشاهده اپ‌ها",
+    "projects.stackAll": "همه استک‌ها",
+    "projects.stackAngular": "Angular",
+    "projects.stackReact": "React",
+    "projects.stackVue": "Vue",
+    "projects.stackReactNative": "React Native",
+    "projects.stackNode": "Node.js",
+    "projects.stackDjango": "Django",
     "oss.title": "متن‌باز",
     "oss.subtitle":
       "پکیج‌هایی که برای جامعه Django، Node.js، Angular، React، React Native و Three.js منتشر می‌کنم — رایگان، با لایسنس MIT و مناسب کار واقعی.",

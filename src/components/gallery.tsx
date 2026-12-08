@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from "react";
-import type { ProjectCategory, ProjectItem } from "../types/portfolio";
+import type {
+  ProjectCategory,
+  ProjectItem,
+  ProjectStack,
+} from "../types/portfolio";
 import { useLocale } from "../context/locale-context";
 import type { UiKey } from "../i18n/ui";
 
@@ -9,7 +13,8 @@ const projects: ProjectItem[] = [
     title: "Boxy",
     description: "Shipping and delivery platform",
     category: "web",
-    tags: ["Logistics"],
+    stacks: ["react"],
+    tags: ["Logistics", "React", "Vue"],
   },
   {
     href: "https://www.gbtmarket.com",
@@ -17,14 +22,16 @@ const projects: ProjectItem[] = [
     description:
       "Trading platform providing fast, secure access to global financial markets",
     category: "web",
-    tags: ["Trading", "Fintech"],
+    stacks: ["react"],
+    tags: ["Trading", "Fintech", "React"],
   },
   {
     href: "https://propertyflow-neon.vercel.app/",
     title: "PropertyFlow",
     description: "Real estate CRM dashboard for listings and client pipelines",
-    category: "dashboard",
-    tags: ["CRM", "Real Estate"],
+    category: "web",
+    stacks: ["angular"],
+    tags: ["CRM", "Real Estate", "Angular"],
   },
   {
     href: "https://www.agileful.com",
@@ -32,69 +39,79 @@ const projects: ProjectItem[] = [
     description:
       "AI automation, digitalisation, and software for growing companies",
     category: "web",
-    tags: ["AI", "Automation"],
+    stacks: ["react"],
+    tags: ["AI", "Automation", "React"],
   },
   {
     href: "https://www.apsy.com",
     title: "Apsy",
     description: "Product platform for building and shipping digital apps",
     category: "web",
-    tags: ["Platform", "Product"],
+    stacks: ["react"],
+    tags: ["Platform", "Product", "React"],
   },
   {
     href: "https://www.apsaaz.com",
     title: "Apsaaz",
     description: "Company website for Apsaaz product and services",
     category: "web",
-    tags: ["Company", "Web"],
+    stacks: ["vue"],
+    tags: ["Company", "Web", "Vue"],
   },
   {
     href: "http://chime-beauty.com/",
     title: "Chime Beauty",
     description: "E-commerce storefront for cosmetic products",
     category: "web",
-    tags: ["E-commerce"],
+    stacks: ["react"],
+    tags: ["E-commerce", "React"],
   },
   {
     href: "https://staging.loopa.dev/",
     title: "Loopa",
     description: "AI-powered problem solver platform",
     category: "web",
-    tags: ["AI", "SaaS"],
+    stacks: ["react"],
+    tags: ["AI", "SaaS", "React"],
   },
   {
     href: "https://vip.myknitnet.com/login",
     title: "myKnitnet",
     description: "Monitoring and operations solution",
     category: "web",
-    tags: ["Monitoring"],
+    stacks: ["vue"],
+    tags: ["Monitoring", "Vue"],
   },
   {
     href: "https://heyhudu.com/",
     title: "Hudu",
     description: "Product platform for teams and workflows",
     category: "web",
-    tags: ["Product"],
+    stacks: ["react"],
+    tags: ["Product", "React"],
   },
   {
     href: "https://qa.socialorder.io/",
     title: "Social Order",
     description: "Ordering and fulfillment platform",
     category: "web",
-    tags: ["Ordering"],
+    stacks: ["react"],
+    tags: ["Ordering", "React"],
   },
   {
     href: "https://fjalla.net/",
     title: "Fjalla",
     description: "Music and video streaming platform",
     category: "web",
-    tags: ["Streaming"],
+    stacks: ["react"],
+    tags: ["Streaming", "React"],
   },
   {
     href: "https://angular-jira.vercel.app/dashboard",
     title: "Angular Jira",
     description: "Issue tracking dashboard inspired by Jira workflows",
-    category: "dashboard",
+    category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Productivity"],
   },
   {
@@ -181,21 +198,24 @@ const projects: ProjectItem[] = [
     description:
       "Luxury automotive 3D studio for configuring supercars in real time",
     category: "web",
-    tags: ["Automotive", "3D"],
+    stacks: ["react"],
+    tags: ["Automotive", "3D", "React"],
   },
   {
     href: "https://osoulicustoms-website.vercel.app/",
     title: "Osouli Customs",
     description: "Landing page for a customs and shipping services business",
     category: "web",
-    tags: ["Landing", "Customs"],
+    stacks: ["react"],
+    tags: ["Landing", "Customs", "React"],
   },
   {
     href: "https://realestatevelora.vercel.app/",
     title: "RealEstate Velora",
     description: "Buy, sell, and rent property marketplace",
     category: "web",
-    tags: ["Real Estate", "Marketplace"],
+    stacks: ["react"],
+    tags: ["Real Estate", "Marketplace", "React"],
   },
   {
     href: "https://mntn-landing-gules.vercel.app/",
@@ -203,6 +223,7 @@ const projects: ProjectItem[] = [
     description:
       "Angular landing page for a hiking guide — trail levels, gear tips, and mountain adventure storytelling",
     category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Landing", "Hiking"],
   },
   {
@@ -211,6 +232,7 @@ const projects: ProjectItem[] = [
     description:
       "Angular marketing site for a VR studio — immersive hero, services, tech stack, and build process",
     category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Landing", "VR"],
   },
   {
@@ -219,6 +241,7 @@ const projects: ProjectItem[] = [
     description:
       "Angular hotel booking landing with featured stays, ratings, and nearby property discovery",
     category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Landing", "Hotel"],
   },
   {
@@ -227,6 +250,7 @@ const projects: ProjectItem[] = [
     description:
       "Angular storefront landing for a flowers and plants shop with a clean product-focused layout",
     category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Landing", "E-commerce"],
   },
   {
@@ -235,6 +259,7 @@ const projects: ProjectItem[] = [
     description:
       "Angular real-estate landing with featured listings, client stories, FAQs, and property search CTAs",
     category: "web",
+    stacks: ["angular"],
     tags: ["Angular", "Landing", "Real Estate"],
   },
   {
@@ -243,6 +268,7 @@ const projects: ProjectItem[] = [
     description:
       "Zero-native-dependency RN/Expo devtools: network, inspector, storage, logs, state & custom commands",
     category: "open-source",
+    stacks: ["react-native"],
     tags: ["npm", "React Native", "DevTools"],
   },
   {
@@ -251,6 +277,7 @@ const projects: ProjectItem[] = [
     description:
       "Cross-platform Three.js toolkit for React Native, Expo & React.js — ModelViewer, orbit controls, hooks, auto GPU disposal",
     category: "open-source",
+    stacks: ["react-native", "react"],
     tags: ["npm", "Three.js", "React Native"],
   },
   {
@@ -259,6 +286,7 @@ const projects: ProjectItem[] = [
     description:
       "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js",
     category: "open-source",
+    stacks: ["react-native", "react"],
     tags: ["npm", "Security", "CLI"],
   },
   {
@@ -267,6 +295,7 @@ const projects: ProjectItem[] = [
     description:
       "Typed Zod bridge for Angular Reactive Forms & Signals — FormGroup generation, cross-field errors, SSR-safe drafts",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Zod"],
   },
   {
@@ -275,6 +304,7 @@ const projects: ProjectItem[] = [
     description:
       "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+ with score, --fix, and SARIF",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Zoneless"],
   },
   {
@@ -283,6 +313,7 @@ const projects: ProjectItem[] = [
     description:
       "Signal-first Angular datepicker — single/range/time, Gregorian & Jalali, Zoneless & SSR-safe, zero deps",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Datepicker"],
   },
   {
@@ -291,6 +322,7 @@ const projects: ProjectItem[] = [
     description:
       "Signal-first Angular timepicker — wheel, analog dial, slot grid, range, dark mode, zero deps",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Timepicker"],
   },
   {
@@ -299,6 +331,7 @@ const projects: ProjectItem[] = [
     description:
       "GSAP-style Angular animation engine — tweens, timelines, ScrollTrigger, spring, zero deps",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Animation"],
   },
   {
@@ -307,6 +340,7 @@ const projects: ProjectItem[] = [
     description:
       "Signal-first Angular DataGrid — server pagination/sort/filter, virtual scroll, Excel/CSV export",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "DataGrid"],
   },
   {
@@ -315,6 +349,7 @@ const projects: ProjectItem[] = [
     description:
       "Signal-first Angular uploader — drag & drop, chunked pause/resume, progress/ETA, zero deps",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "Upload"],
   },
   {
@@ -323,6 +358,7 @@ const projects: ProjectItem[] = [
     description:
       "Lightweight WebGL 1/2 framework for TypeScript & Angular — shaders, FBO/MRT, Signals, SSR-safe",
     category: "open-source",
+    stacks: ["angular"],
     tags: ["npm", "Angular", "WebGL"],
   },
   {
@@ -331,6 +367,7 @@ const projects: ProjectItem[] = [
     description:
       "Type-safe env validator + AST .env drift/secret-leak CLI for Node.js, Next.js, and TypeScript",
     category: "open-source",
+    stacks: ["nodejs"],
     tags: ["npm", "Node.js", "dotenv"],
   },
   {
@@ -339,6 +376,7 @@ const projects: ProjectItem[] = [
     description:
       "AST-powered backend security auditor for Node.js, Express, Fastify, Hono, and NestJS",
     category: "open-source",
+    stacks: ["nodejs"],
     tags: ["npm", "Node.js", "Security"],
   },
   {
@@ -347,6 +385,7 @@ const projects: ProjectItem[] = [
     description:
       "Zero-dep cron overlap guard — Redis distributed locks, timeouts, retry, multi-worker safe",
     category: "open-source",
+    stacks: ["nodejs"],
     tags: ["npm", "Node.js", "Cron"],
   },
   {
@@ -355,6 +394,7 @@ const projects: ProjectItem[] = [
     description:
       "Zero-dep log sanitizer for Node/Pino/Winston — masks secrets, JWTs, API keys, emails",
     category: "open-source",
+    stacks: ["nodejs"],
     tags: ["npm", "Node.js", "Security"],
   },
   {
@@ -363,6 +403,7 @@ const projects: ProjectItem[] = [
     description:
       "Zero-dep API schema drift detector — breaking change classification, HTML & CI JSON reports",
     category: "open-source",
+    stacks: ["nodejs"],
     tags: ["npm", "Node.js", "API"],
   },
   {
@@ -371,6 +412,7 @@ const projects: ProjectItem[] = [
     description:
       "AST-powered security auditor & auto-fixer for Django and DRF with score, --fix, and SARIF",
     category: "open-source",
+    stacks: ["django"],
     tags: ["PyPI", "Django", "Security"],
   },
   {
@@ -379,27 +421,60 @@ const projects: ProjectItem[] = [
     description:
       "Zero-downtime Django migration linter — locking AddField, destructive drops, and merge conflicts",
     category: "open-source",
+    stacks: ["django"],
     tags: ["PyPI", "Django", "Migrations"],
   },
 ];
 
 type FilterKey = "all" | ProjectCategory;
+type StackFilter = "all" | ProjectStack;
 
 const FILTER_KEYS: { key: FilterKey; labelKey: UiKey }[] = [
   { key: "all", labelKey: "projects.all" },
   { key: "web", labelKey: "projects.web" },
   { key: "mobile", labelKey: "projects.mobile" },
-  { key: "dashboard", labelKey: "projects.dashboard" },
   { key: "bots", labelKey: "projects.bots" },
   { key: "open-source", labelKey: "projects.openSource" },
+];
+
+const WEB_STACK_FILTERS: { key: StackFilter; labelKey: UiKey }[] = [
+  { key: "all", labelKey: "projects.stackAll" },
+  { key: "angular", labelKey: "projects.stackAngular" },
+  { key: "react", labelKey: "projects.stackReact" },
+  { key: "vue", labelKey: "projects.stackVue" },
+];
+
+const OSS_STACK_FILTERS: { key: StackFilter; labelKey: UiKey }[] = [
+  { key: "all", labelKey: "projects.stackAll" },
+  { key: "angular", labelKey: "projects.stackAngular" },
+  { key: "react", labelKey: "projects.stackReact" },
+  { key: "react-native", labelKey: "projects.stackReactNative" },
+  { key: "nodejs", labelKey: "projects.stackNode" },
+  { key: "django", labelKey: "projects.stackDjango" },
 ];
 
 const CATEGORY_LABEL_KEYS: Record<ProjectCategory, UiKey> = {
   web: "projects.web",
   mobile: "projects.mobile",
-  dashboard: "projects.dashboard",
   bots: "projects.bots",
   "open-source": "projects.openSource",
+};
+
+const STACK_LABEL_KEYS: Record<ProjectStack, UiKey> = {
+  angular: "projects.stackAngular",
+  react: "projects.stackReact",
+  vue: "projects.stackVue",
+  "react-native": "projects.stackReactNative",
+  nodejs: "projects.stackNode",
+  django: "projects.stackDjango",
+};
+
+const stackFiltersFor = (
+  filter: FilterKey
+): { key: StackFilter; labelKey: UiKey }[] => {
+  if (filter === "web") return WEB_STACK_FILTERS;
+  if (filter === "open-source") return OSS_STACK_FILTERS;
+  return [];
 };
 
 const getPreviewHost = (href: string): string => {
@@ -428,39 +503,6 @@ const ProjectPreview = ({
             </span>
             <span className="portfolio-preview-name">{project.title}</span>
             <span className="portfolio-preview-meta">Mobile app</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.category === "dashboard") {
-    return (
-      <div
-        className="portfolio-preview portfolio-preview--dashboard"
-        aria-hidden="true"
-      >
-        <div className="portfolio-preview-window">
-          <div className="portfolio-preview-chrome">
-            <span />
-            <span />
-            <span />
-            <em>{host}</em>
-          </div>
-          <div className="portfolio-preview-dash">
-            <aside>
-              <b />
-              <b />
-              <b />
-            </aside>
-            <main>
-              <span className="portfolio-preview-name">{project.title}</span>
-              <span className="portfolio-preview-bars">
-                <i />
-                <i />
-                <i />
-              </span>
-            </main>
           </div>
         </div>
       </div>
@@ -542,14 +584,34 @@ const ProjectPreview = ({
 export const Gallery = (): JSX.Element => {
   const { t, isRtl } = useLocale();
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [stackFilter, setStackFilter] = useState<StackFilter>("all");
 
-  const visibleProjects = useMemo(
-    () =>
-      filter === "all"
-        ? projects
-        : projects.filter((project) => project.category === filter),
+  const showStackFilters = filter === "web" || filter === "open-source";
+
+  const activeStackFilters = useMemo(
+    () => stackFiltersFor(filter),
     [filter]
   );
+
+  const visibleProjects = useMemo(() => {
+    const byCategory =
+      filter === "all"
+        ? projects
+        : projects.filter((project) => project.category === filter);
+
+    if (!showStackFilters || stackFilter === "all") {
+      return byCategory;
+    }
+
+    return byCategory.filter((project) =>
+      project.stacks?.includes(stackFilter)
+    );
+  }, [filter, showStackFilters, stackFilter]);
+
+  const handleCategoryChange = (next: FilterKey): void => {
+    setFilter(next);
+    setStackFilter("all");
+  };
 
   return (
     <div id="portfolio" className="text-center">
@@ -565,26 +627,53 @@ export const Gallery = (): JSX.Element => {
         </div>
 
         <div
-          className="portfolio-filters"
-          role="tablist"
-          aria-label="Filter projects"
+          className="portfolio-filter-groups"
           data-aos="fade-up"
           data-aos-delay="150"
         >
-          {FILTER_KEYS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === item.key}
-              className={`portfolio-filter${
-                filter === item.key ? " is-active" : ""
-              }`}
-              onClick={() => setFilter(item.key)}
+          <div
+            className="portfolio-filters"
+            role="tablist"
+            aria-label="Filter projects"
+          >
+            {FILTER_KEYS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={filter === item.key}
+                className={`portfolio-filter${
+                  filter === item.key ? " is-active" : ""
+                }`}
+                onClick={() => handleCategoryChange(item.key)}
+              >
+                {t(item.labelKey)}
+              </button>
+            ))}
+          </div>
+
+          {showStackFilters ? (
+            <div
+              className="portfolio-filters portfolio-filters--stack"
+              role="tablist"
+              aria-label="Filter by stack"
             >
-              {t(item.labelKey)}
-            </button>
-          ))}
+              {activeStackFilters.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={stackFilter === item.key}
+                  className={`portfolio-filter portfolio-filter--stack${
+                    stackFilter === item.key ? " is-active" : ""
+                  }`}
+                  onClick={() => setStackFilter(item.key)}
+                >
+                  {t(item.labelKey)}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         {(filter === "all" || filter === "mobile") && (
@@ -631,6 +720,18 @@ export const Gallery = (): JSX.Element => {
                   <span className="portfolio-card-badge">
                     {t(CATEGORY_LABEL_KEYS[project.category])}
                   </span>
+                  {project.stacks?.length ? (
+                    <div className="portfolio-card-stacks">
+                      {project.stacks.map((stackKey) => (
+                        <span
+                          key={stackKey}
+                          className={`portfolio-card-stack portfolio-card-stack--${stackKey}`}
+                        >
+                          {t(STACK_LABEL_KEYS[stackKey])}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                   <ProjectPreview project={project} />
                 </div>
                 <div className="portfolio-card-body">

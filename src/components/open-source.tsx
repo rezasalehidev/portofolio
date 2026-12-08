@@ -57,6 +57,14 @@ const REGISTRY_LABEL: Record<OssRegistry, string> = {
   pypi: "PyPI",
 };
 
+const STACK_LABEL: Record<OssStack, string> = {
+  angular: "Angular",
+  "react-native": "React Native",
+  react: "React",
+  nodejs: "Node.js",
+  django: "Django",
+};
+
 const PACKAGES: OssPackage[] = [
   {
     name: "react-native-devpulse",
@@ -742,8 +750,20 @@ const PackageCard = ({
           <i className={`fa ${pkg.icon}`} />
         </span>
         <div>
-          <p className="oss-eyebrow">{REGISTRY_LABEL[pkg.registry]} package · v{pkg.version}</p>
+          <p className="oss-eyebrow">
+            {REGISTRY_LABEL[pkg.registry]} package · v{pkg.version}
+          </p>
           <h3 className="oss-title">{pkg.name}</h3>
+          <div className="oss-stack-chips" aria-label="Built for">
+            {pkg.stacks.map((stackKey) => (
+              <span
+                key={stackKey}
+                className={`oss-stack-chip oss-stack-chip--${stackKey}`}
+              >
+                {STACK_LABEL[stackKey]}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <div className="oss-badges">
