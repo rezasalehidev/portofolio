@@ -145,8 +145,8 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js. Catch insecure token storage, permissive WebViews, manifest vulnerabilities, exposed public env secrets, cleartext HTTP, and XSS sinks — with a 0–100 Security Score, --fix remediation, and SARIF output for CI.",
     badges: ["React Native", "Expo", "Next.js", "Security", "CLI"],
-    layer: "backend",
-    stacks: ["nodejs"],
+    layer: "frontend",
+    stacks: ["react-native"],
     features: [
       {
         title: "Mobile-first Rules",
@@ -217,8 +217,8 @@ const PACKAGES: OssPackage[] = [
     lead:
       "AST-powered Zoneless & SSR/Hydration readiness auditor for Angular 18+. Detects NgZone dependencies, missing OnPush, SSR browser leaks, unclosed subscriptions, and template anti-patterns — with a 0–100 Readiness Score, --fix migrations, and SARIF output for CI.",
     badges: ["Angular", "Zoneless", "SSR", "Hydration", "CLI"],
-    layer: "backend",
-    stacks: ["nodejs"],
+    layer: "frontend",
+    stacks: ["angular"],
     features: [
       {
         title: "Zoneless Rules",

@@ -21,6 +21,23 @@
 
   <title>Personal website</title>
   <meta name="description" content="" />
+  <script>
+    (function () {
+      try {
+        var storedTheme = localStorage.getItem("portfolio-theme-v2");
+        document.documentElement.dataset.theme =
+          storedTheme === "dark" ? "dark" : "light";
+        var storedLocale = localStorage.getItem("portfolio-locale-v2");
+        var locale = storedLocale === "fa" ? "fa" : "en";
+        document.documentElement.lang = locale;
+        document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    })();
+  </script>
 </head>
 
 <body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">

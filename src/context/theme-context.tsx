@@ -8,7 +8,7 @@ interface ThemeContextValue {
   setTheme: (theme: ThemeMode) => void;
 }
 
-const STORAGE_KEY = "portfolio-theme";
+const STORAGE_KEY = "portfolio-theme-v2";
 
 const ThemeContext = React.createContext<ThemeContextValue | undefined>(
   undefined
@@ -28,9 +28,7 @@ const getPreferredTheme = (): ThemeMode => {
     // ignore storage failures
   }
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "light";
 };
 
 const applyTheme = (theme: ThemeMode): void => {

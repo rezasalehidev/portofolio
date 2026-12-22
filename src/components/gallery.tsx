@@ -286,8 +286,8 @@ const projects: ProjectItem[] = [
     description:
       "AST-powered security auditor & auto-fixer for React Native, Expo, Next.js, and React.js",
     category: "open-source",
-    stacks: ["react-native", "react"],
-    tags: ["npm", "Security", "CLI"],
+    stacks: ["react-native"],
+    tags: ["npm", "React Native", "Security"],
   },
   {
     href: "https://www.npmjs.com/package/ngx-form-zod",

@@ -12,7 +12,7 @@ interface LocaleContextValue {
   isRtl: boolean;
 }
 
-const STORAGE_KEY = "portfolio-locale";
+const STORAGE_KEY = "portfolio-locale-v2";
 
 const LocaleContext = React.createContext<LocaleContextValue | undefined>(
   undefined
