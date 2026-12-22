@@ -643,6 +643,78 @@ const PACKAGES: OssPackage[] = [
     githubUrl: "https://github.com/rezasalehidev/api-drift",
   },
   {
+    name: "nestjs-webhooks-pro",
+    version: "0.1.0",
+    icon: "fa-paper-plane",
+    lead:
+      "Zero-dependency inbound webhook verification and outbound signed delivery for NestJS (Express & Fastify). Stripe/GitHub/Shopify/HMAC presets, replay and dedupe protection, dual-secret rotation, retry backoff, and per-endpoint circuit breaker.",
+    badges: ["NestJS", "Webhooks", "HMAC", "Redis", "Zero deps"],
+    layer: "backend",
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Provider Presets",
+        text: "Verify Stripe, GitHub, Shopify, standard, or custom HMAC signatures with timing-safe checks.",
+        icon: "fa-check-circle",
+      },
+      {
+        title: "Replay & Dedupe",
+        text: "Timestamp tolerance plus Memory or Redis delivery stores so retries never double-process.",
+        icon: "fa-ban",
+      },
+      {
+        title: "Secret Rotation",
+        text: "Verify against current + previous secrets and dual-sign outbound deliveries during rotation.",
+        icon: "fa-key",
+      },
+      {
+        title: "Outbound Delivery",
+        text: "Signed dispatch with exponential backoff, jitter retries, and closed/open/half-open circuit breaker.",
+        icon: "fa-refresh",
+      },
+    ],
+    installCmd: "npm install nestjs-webhooks-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/nestjs-webhooks-pro",
+    githubUrl: "https://github.com/rezasalehidev/nestjs-webhooks-pro",
+  },
+  {
+    name: "nestjs-idempotency-pro",
+    version: "0.1.0",
+    icon: "fa-lock",
+    lead:
+      "Zero-dependency Idempotency-Key engine for NestJS (Express & Fastify). Canonical SHA-256 payload fingerprinting, in-flight request locking, full response replay, and Memory or Redis stores.",
+    badges: ["NestJS", "Idempotency", "Redis", "Payments", "Zero deps"],
+    layer: "backend",
+    stacks: ["nodejs"],
+    features: [
+      {
+        title: "Stripe-style Keys",
+        text: "Require Idempotency-Key, fingerprint canonical payloads, and reject mismatched retries with 422.",
+        icon: "fa-key",
+      },
+      {
+        title: "In-flight Locking",
+        text: "Reject concurrent duplicates with 409, or wait and replay the first request's response.",
+        icon: "fa-hourglass-half",
+      },
+      {
+        title: "Memory & Redis",
+        text: "TTL + LRU memory store, or duck-typed Redis (ioredis / node-redis) with atomic Lua locks.",
+        icon: "fa-database",
+      },
+      {
+        title: "Route Control",
+        text: "Global interceptor, @Idempotent(), @SkipIdempotency(), scope isolation, and runtime stats.",
+        icon: "fa-sliders",
+      },
+    ],
+    installCmd: "npm install nestjs-idempotency-pro",
+    registry: "npm",
+    packageUrl: "https://www.npmjs.com/package/nestjs-idempotency-pro",
+    githubUrl: "https://github.com/rezasalehidev/nestjs-idempotency-pro",
+  },
+  {
     name: "django-security-check",
     version: "0.1.0",
     icon: "fa-shield",

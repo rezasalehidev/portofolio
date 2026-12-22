@@ -407,6 +407,24 @@ const projects: ProjectItem[] = [
     tags: ["npm", "Node.js", "API"],
   },
   {
+    href: "https://www.npmjs.com/package/nestjs-webhooks-pro",
+    title: "nestjs-webhooks-pro",
+    description:
+      "NestJS inbound webhook verify + outbound signed delivery — HMAC presets, replay/dedupe, retries, circuit breaker",
+    category: "open-source",
+    stacks: ["nodejs"],
+    tags: ["npm", "NestJS", "Webhooks"],
+  },
+  {
+    href: "https://www.npmjs.com/package/nestjs-idempotency-pro",
+    title: "nestjs-idempotency-pro",
+    description:
+      "NestJS Idempotency-Key engine — payload fingerprinting, in-flight lock, response replay, Memory/Redis",
+    category: "open-source",
+    stacks: ["nodejs"],
+    tags: ["npm", "NestJS", "Idempotency"],
+  },
+  {
     href: "https://pypi.org/project/django-security-check/",
     title: "django-security-check",
     description:
